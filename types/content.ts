@@ -51,15 +51,26 @@ export interface Release {
   latest: boolean;
   releasedAt: string; // ISO
   notes: string; // markdown
-  pdfPath: string;
-  sizeKb: number;
+  /** Public URL of the PDF — absent when no file exists for this version. */
+  pdfPath?: string;
+  sizeKb?: number;
 }
+
+export type IssueState = "open" | "closed";
 
 export interface Issue {
   id: number;
   title: string;
+  state: IssueState;
   labels: Label[];
   pinned?: boolean;
+  openedAt?: string;
+  /** Present iff state === "closed". */
+  closedAt?: string;
+  /** Short commit hashes of the fix (private repo — rendered as text). */
+  fixedIn?: string[];
+  /** The pull request this issue improves or belongs to. */
+  relatedPr?: number;
   body: MDXContent;
 }
 
