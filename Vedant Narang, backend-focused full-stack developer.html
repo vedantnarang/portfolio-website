@@ -88,10 +88,7 @@ input,textarea{caret-color:var(--hi)}
 .menu-btn{display:none}
 .ext{width:.7em;height:.7em;flex:none}
 
-/* hero story: a halftone portrait on paper dissolves into a Flickstat shot map on ink (plan 002).
-   Default (small screens, reduced motion, no JS): paper then ink, stacked in reading order.
-   html.pinned (set by the story script on wide screens): a 170svh section with a 100svh sticky
-   stage; ink, paper and the canvas layer sit on one shared grid so the two frames line up. */
+/* The delivery trace stays registered across paper and ink. */
 .hero .tone{color:var(--lime)}
 .story{position:relative;background:var(--carbon)}
 .stage{position:relative}
@@ -135,7 +132,7 @@ input,textarea{caret-color:var(--hi)}
 .ink-p strong{color:var(--chalk);font-weight:600}
 .js-story .ink .frame canvas{opacity:0;transition:opacity .5s var(--ease-out)}
 .js-story .ink .frame.in canvas{opacity:1}
-html.pinned .story{height:170vh;height:170svh}
+html.pinned .story{height:200vh;height:200svh}
 html.pinned .stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;--fw:min(62vh,40vw,560px);--fw:min(62svh,40vw,560px)}
 html.pinned .paper,html.pinned .ink,html.pinned .fx{position:absolute;inset:0;margin:0;padding:var(--hdr) 0 0}
 html.pinned .ink{z-index:0}
@@ -451,6 +448,18 @@ html.tv-off,html.tv-off body,html.tv-off body::before{background:#10110E}
   .ptr.live i{opacity:1;left:50%}
   *{transition-duration:.01ms !important}
 }
+
+.trace-count,.trace-active,.trace-key{position:absolute;left:3%;font:500 clamp(10px,1.1vw,13px)/1.35 var(--mono);color:var(--chalk)}
+.trace-count{left:auto;right:3%;top:2%;font:650 clamp(18px,2.6vw,34px)/1 var(--sans);font-variant-numeric:tabular-nums}
+.trace-active{top:26%;max-width:95%}.trace-key{bottom:2%;font-size:clamp(9px,1vw,12px)}
+html.pinned .paper .frame>span,html.pinned .ink .frame>span{display:none}
+.trace-raw{background:var(--board);color:var(--chalk);padding:1rem var(--pad);font:400 .85rem/1.6 var(--mono)}
+.trace-raw summary{cursor:pointer;min-height:44px}.trace-raw table{border-collapse:collapse;width:min(100%,48rem)}.trace-raw caption,.trace-raw th,.trace-raw td{text-align:left;padding:.4em;border-bottom:1px solid var(--line)}
+#trace-status{font:400 .8rem/1.4 var(--mono);margin-top:1em}
+html:not(.pinned) .ink .frame{display:none} @media(prefers-reduced-motion:no-preference){html.js-story:not(.pinned) .paper canvas{opacity:0;transition:opacity .5s var(--ease-out)}html.js-story:not(.pinned) .paper .in canvas{opacity:1}}
+html:not(.pinned) .paper .frame{aspect-ratio:4/5} html:not(.pinned) .ink.has-retry .frame{display:block;aspect-ratio:4/5} html:not(.pinned) .ink.has-retry canvas{opacity:1}
+html:not(.pinned) .trace-active{top:25%}
+@media(prefers-reduced-motion:reduce){.story *{transition:none!important}}
 </style>
 </head>
 <body>
@@ -477,60 +486,39 @@ html.tv-off,html.tv-off body,html.tv-off body::before{background:#10110E}
       <div class="paper">
         <div class="layer-in">
           <div class="hero-copy">
-            <h1>
-              <span class="ln"><span class="ln-i">Backend-focused</span></span>
-              <span class="ln tone"><span class="ln-i"><span class="hero-terminal" aria-hidden="true"><span class="prompt-glyph">&gt;</span></span><span class="hw">full-stack</span> <span class="hw">developer.</span></span></span>
-            </h1>
-            <div class="where">
-              <span><i class="pin"></i>Gurugram, India</span>
-              <span><i class="pulse"></i>Open to remote</span>
-            </div>
-            <p class="hero-intro">I’m Vedant Narang. I build web applications end to end with Next.js and the MERN stack, and most of my attention goes to what sits behind the interface: REST APIs, data pipelines, and authentication.</p>
+            <h1><span class="ln"><span class="ln-i">Your visit,</span></span><span class="ln tone"><span class="ln-i"><span class="hero-terminal" aria-hidden="true"><span class="prompt-glyph">&gt;</span></span><span class="hw">traced.</span></span></span></h1>
+            <div class="where">Vedant Narang · Backend-focused developer</div>
+            <p class="hero-intro">This page timed its own trip to you. Every square below is a slice of it. Measured in your browser. Nothing leaves it.</p>
             <div class="hero-cta">
               <a class="btn primary" href="#projects">See projects</a>
               <a class="btn" href="#contact">Send a message</a>
             </div>
           </div>
-          <div class="frame" aria-hidden="true">
-            <canvas></canvas>
-            <span class="flab tl" data-fade="portrait">vedant narang</span>
-            <span class="flab tr" data-fade="portrait">28.46° N, 77.03° E</span>
-            <span class="flab bl" data-fade="portrait">halftone · 64 × 64</span>
-            <span class="flab br" data-fade="portrait">scroll ↓</span>
-          </div>
+<div class="frame"><canvas aria-hidden="true"></canvas><span class="trace-count"></span><span class="trace-active"></span><span class="trace-key"></span><noscript><p>Example trace. Turn on JavaScript to see your own.</p><pre>You → DNS → Server
+You ← Page ← Response</pre></noscript></div>
         </div>
       </div>
       <div class="ink dark">
         <div class="layer-in">
           <div class="ink-copy">
-            <h2 class="ink-h" data-fade="head">Flickstat, <span class="tone">football analytics, live.</span></h2>
-            <p class="ink-p" data-fade="head"><strong>Flickstat</strong>, my football analytics platform, is live and used by <strong>2,000+ people every week</strong>. Python scrapers on cron jobs keep match and player data current in Supabase, and a Next.js interface puts it on one screen.</p>
-            <div class="hero-cta" data-fade="cta">
-              <a class="btn primary" href="#flickstat">Read the case study</a>
-              <a class="btn" href="https://flickstat.com" target="_blank" rel="noopener">flickstat.com <svg class="ext" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M3 9l6-6M4 3h5v5"/></svg></a>
-            </div>
+            <h2 class="ink-h" data-fade="head">Your visit, <span class="tone">in numbers.</span></h2>
+            <p class="ink-p" id="trace-summary" data-fade="head">Waiting for browser timings.</p>
+            <div class="hero-cta" data-fade="cta"><a class="btn primary" href="#projects">See how I make that faster →</a><button class="btn" id="trace-retry" type="button">Trace again</button></div>
+            <p id="trace-status" role="status"></p>
           </div>
-          <figure class="frame">
-            <canvas aria-hidden="true"></canvas>
-            <span class="flab tl" data-fade="labels" aria-hidden="true">flickstat shot map</span>
-            <span class="flab tr" data-fade="labels" aria-hidden="true">size = xG</span>
-            <figcaption class="shot-cap" data-fade="cta"><b>0.34 xG</b> 67′, goal · sample data<span class="vh">. Shot map from a sample match: 17 shots, 3 of them goals. The highlighted shot was taken about 10 metres out, just right of centre, and scored. Placeholder data until a real Flickstat match is connected.</span></figcaption>
+          <figure class="frame"><canvas aria-hidden="true"></canvas><span class="trace-count"></span><span class="trace-active"></span><span class="trace-key"></span>
           </figure>
         </div>
       </div>
       <div class="fx" aria-hidden="true">
-        <div class="layer-in"><div></div><div class="frame"><canvas></canvas></div></div>
+        <div class="layer-in"><div></div><div class="frame"><canvas aria-hidden="true"></canvas><span class="trace-count"></span><span class="trace-active"></span><span class="trace-key"></span></div></div>
       </div>
     </div>
   </section>
 
+  <details class="trace-raw dark"><summary>Raw timings</summary><p id="trace-facts"></p><p id="trace-notes"></p><table><caption>Your visit, in numbers</caption><thead><tr><th>Step</th><th>Start</th><th>Duration</th></tr></thead><tbody id="trace-rows"></tbody></table></details>
   <script>
-  /* Hero story (plan 002). Scroll progress through .story drives one reversible scene: a halftone
-     portrait on paper, marks released from one cheek, carrier marks travelling to their shot
-     positions, the paper lifting to expose ink (marks below its edge turn lime), then one shot
-     highlighted. Native scrolling only; the canvas redraws when progress or frame size changes.
-     Wide screens pin the stage. Small screens, reduced motion and no-JS stack paper then ink and
-     show the two end states. */
+  /* Browser-reported delivery timings drive the scroll scene. */
   (() => {
     const story = document.querySelector('.story');
     if (!story) return;
@@ -542,199 +530,184 @@ html.tv-off,html.tv-off body,html.tv-off body::before{background:#10110E}
     const fxFrame = fxCanvas.parentElement;
     const paperCanvas = paper.querySelector('.frame canvas');
     const inkFrame = ink.querySelector('.frame');
-    const caption = inkFrame.querySelector('.shot-cap');
     const inkCanvas = inkFrame.querySelector('canvas');
     const hdr = document.querySelector('.hdr');
     const group = name => [...story.querySelectorAll(`[data-fade="${name}"]`)];
     const fades = [
       [group('portrait'), p => 1 - smooth(span(p, .25, .45)), 0],
       [group('labels'), p => smooth(span(p, .6, .75)), 0],
-      [group('head'), p => smooth(span(p, .7, .8)), 16],
-      [group('cta'), p => smooth(span(p, .86, .95)), 12]
+      [group('head'), p => smooth(span(p, .85, .94)), 16],
+      [group('cta'), p => smooth(span(p, .92, .98)), 12]
     ];
     const pinQuery = matchMedia('(min-width: 961px) and (min-height: 600px)');
     const reducedQuery = matchMedia('(prefers-reduced-motion: reduce)');
 
-    /* A real portrait goes here: a same-origin image path or a data URL. Empty draws the monogram. */
-    const PORTRAIT_SRC = '';
-    const N = 64;                          // halftone grid; fixed, so the point pairing never changes
-    const GREEN = '#496C21', LIME = '#C2F34B', PAPER = '#F2F1EB';
-    /* Sample shots, illustrative only: [metres across (0 to 68), metres from the goal line, xG, scored].
-       The first is the highlighted shot. Replace with one real Flickstat match. */
-    const SHOTS = [
-      [39.5, 9.5, .34, 1], [36, 5.5, .41, 1], [50, 14, .07, 1], [22, 24, .04, 0], [45, 27, .03, 0],
-      [31, 18, .09, 0], [28, 8, .22, 0], [18, 13, .05, 0], [41, 20, .08, 0], [33, 30, .02, 0],
-      [54, 22, .03, 0], [26, 15, .11, 0], [38, 13, .16, 0], [47, 9, .12, 0], [30, 26, .03, 0],
-      [43, 6, .29, 0], [34, 35, .02, 0]
-    ];
-    const PM = .12, PS = (1 - 2 * PM) / 68, PY = .12;   // half pitch, goal at the top, frame units
-    const mx = x => PM + x * PS, my = y => PY + y * PS;
-
-    const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
-    const span = (p, a, b) => clamp((p - a) / (b - a));
-    const smooth = t => t * t * (3 - 2 * t);
-    const inOut = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
-    const lerp = (a, b, t) => a + (b - a) * t;
-
-    let dots = [], movers = [];
-
-    function sample(img) {
-      const S = 256, c = document.createElement('canvas');
-      c.width = c.height = S;
-      const g = c.getContext('2d');
-      g.fillStyle = '#fff';
-      g.fillRect(0, 0, S, S);
-      if (img) {
-        const k = Math.max(S / img.naturalWidth, S / img.naturalHeight);
-        const w = img.naturalWidth * k, h = img.naturalHeight * k;
-        g.filter = 'grayscale(1) contrast(1.35)';
-        g.drawImage(img, (S - w) / 2, (S - h) / 2, w, h);
-        g.filter = 'none';
-      } else {
-        const halo = g.createRadialGradient(S * .5, S * .54, S * .06, S * .5, S * .54, S * .5);
-        halo.addColorStop(0, '#d6d6d6');
-        halo.addColorStop(.7, '#ececec');
-        halo.addColorStop(1, '#fff');
-        g.fillStyle = halo;
-        g.fillRect(0, 0, S, S);
-        const tone = g.createLinearGradient(S * .15, S * .8, S * .85, S * .25);
-        tone.addColorStop(0, '#000');
-        tone.addColorStop(1, '#555');
-        g.fillStyle = tone;
-        g.font = `800 ${S * .5}px Inter, system-ui, sans-serif`;
-        g.textAlign = 'center';
-        g.textBaseline = 'middle';
-        const k = Math.min(1, S * .78 / g.measureText('VN').width);
-        g.setTransform(k, 0, 0, k, S / 2, S * .55);
-        g.fillText('VN', 0, 0);
+    const clamp = value => Math.max(0,Math.min(1,value));
+    const span = (p,a,b) => clamp((p-a)/(b-a));
+    const smooth = t => t*t*(3-2*t);
+    const inOut = t => t<.5 ? 4*t*t*t : 1-4*(1-t)**3;
+    const $ = id => document.getElementById(id);
+    const fmt = n => n==null ? 'not reported' : Number(n.toFixed(2))+' ms';
+    const units=[1,2,5,10,20,50,100];
+    let visit=null,retry=null,lcp=null,restored=false,replay=1;
+    const columns=new WeakMap();
+    function measure(entry,network=false){
+      const origin=network ? entry.startTime : entry?.activationStart||0;
+      const time=v=>Number.isFinite(v)&&v>0 ? Math.max(0,v-origin) : null;
+      const interval=(label,a,b)=>{
+        const start=time(a), end=time(b);
+        return {label,start,end,duration:start!=null&&end!=null&&b>=a ? end-start:null};
+      };
+      const e=entry||{};
+      const rows=[];
+      if(e.redirectEnd>e.redirectStart && !network) rows.push({...interval('Redirect',e.redirectStart,e.redirectEnd),start:Math.max(0,e.redirectStart-origin),duration:Math.max(0,e.redirectEnd-origin)-Math.max(0,e.redirectStart-origin)});
+      rows.push(interval('Cache check',e.fetchStart,e.domainLookupStart),interval('DNS lookup',e.domainLookupStart,e.domainLookupEnd),
+        interval('Connect (TCP)',e.connectStart,e.secureConnectionStart||e.connectEnd),interval('Secure (TLS)',e.secureConnectionStart,e.connectEnd),
+        interval('Server answer',e.requestStart,e.responseStart));
+      for(const step of e.serverTiming||[]){
+        rows.push({label:step.name,start:null,end:null,duration:step.duration>0?step.duration:null,server:true});
       }
-      const small = document.createElement('canvas');
-      small.width = small.height = N;
-      const sg = small.getContext('2d', { willReadFrequently: true });
-      sg.imageSmoothingQuality = 'high';
-      sg.drawImage(c, 0, 0, N, N);
-      return sg.getImageData(0, 0, N, N).data;   // throws for a cross-origin image
-    }
-
-    function build(data) {
-      dots = [];
-      movers = [];
-      for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) {
-        const k = (j * N + i) * 4;
-        const d = 1 - (data[k] * .299 + data[k + 1] * .587 + data[k + 2] * .114) / 255;
-        if (d >= .08) dots.push({ x: (i + .5) / N, y: (j + .5) / N, s: Math.sqrt(d) * .8 / N, d });
-      }
-      // release order: outward from one cheek
-      let far = 0;
-      for (const t of dots) far = Math.max(far, t.r = Math.hypot(t.x - .3, t.y - .62));
-      for (const t of dots) t.at = .2 + .25 * t.r / far;
-      // carriers: dark marks spread left to right, paired with the shots sorted left to right
-      const pool = dots.filter(t => t.d > .5).sort((a, b) => a.x - b.x || a.y - b.y);
-      const order = SHOTS.map((s, i) => i).sort((a, b) => SHOTS[a][0] - SHOTS[b][0]);
-      order.forEach((si, n) => {
-        const [x, y, xg, goal] = SHOTS[si];
-        const t = pool[Math.round((n + .5) / order.length * pool.length - .5)];
-        const to = { tx: mx(x), ty: my(y), ts: .011 + xg * .05, goal, hi: si === 0 };
-        if (t && !t.carrier) {
-          t.carrier = true;
-          movers.push({ fx: t.x, fy: t.y, fs: t.s, at: .2 + .16 * t.x, ...to });
-        } else {
-          movers.push({ fx: to.tx, fy: to.ty, fs: 0, at: .45, ...to });   // every shot survives
+      rows.push(interval('Download',e.responseStart,e.responseEnd));
+      if(!network){
+        rows.push(interval('Build page',e.responseEnd,e.domInteractive));
+        for(const [label,value] of [['First paint',performance.getEntriesByType('paint').find(x=>x.name==='first-contentful-paint')?.startTime],['Main content',lcp]]){
+          rows.push({label,start:time(value),end:time(value),duration:null,milestone:true});
         }
-      });
+      }
+      const total=network?time(e.responseEnd):Math.max(time(lcp)||0,time(e.domInteractive)||0,time(e.loadEventEnd)||0)||null;
+      const cache=e.deliveryType==='cache'||(e.transferSize===0&&e.decodedBodySize>0);
+      const local=location.protocol==='file:';
+      const miss=(e.serverTiming||[]).some(x=>x.name==='cdn-cache'&&x.description.toUpperCase()==='MISS');
+      const facts=[e.nextHopProtocol,e.type,cache?'browser cache':'',local?'local file':''].filter(Boolean);
+      const notes=[];
+      for(const r of rows){
+        if(r.label==='Redirect') r.note='Redirected first · '+fmt(r.duration);
+        if(!local&&!cache&&r.duration===0&&r.label==='DNS lookup') r.note='Address already known, skipped';
+        if(!local&&!cache&&r.duration===0&&r.label==='Connect (TCP)') r.note='No connection setup measured';
+        if(r.label==='Connect (TCP)'&&r.duration===0&&rows.find(x=>x.label==='Secure (TLS)')?.duration===0) r.note='Connection already open, skipped';
+        if(miss&&r.label==='Server answer') r.note='Not cached at the edge, fetched from origin.';
+        if(r.note) notes.push(r.note);
+      }
+      if(cache) notes.push('Your browser already had this page.');
+      const slow=rows.filter(r=>!r.server&&r.duration>0).sort((a,b)=>b.duration-a.duration)[0];
+      return {rows,total,cache,facts,notes,slow};
+    }
+    const placeholders=measure(null);
+    function updateText(){
+      const t=visit||placeholders;
+      $('trace-summary').textContent=restored?'Restored from back/forward cache: nothing was fetched.':t.total==null?'Total time not reported.':fmt(t.total)+' from click to content.'+(t.slow?' Slowest measured part: '+t.slow.label+', '+fmt(t.slow.duration)+'. That’s the part I work on.':'');
+      $('trace-facts').textContent=t.facts.join(' · ');
+      $('trace-notes').textContent=t.notes.join(' · ');
+      const body=$('trace-rows');body.replaceChildren();
+      function row(values){
+        const tr=body.insertRow();
+        for(const value of values) tr.insertCell().textContent=value;
+      }
+      for(const data of [t,...retry?[retry]:[]]){
+        for(const r of data.rows) row([(data===retry?'Retry · ':'')+r.label,fmt(r.start),r.milestone?'milestone':fmt(r.duration)]);
+      }
+      if(retry) row(['Retry · Build and paint','network only','network only']);
+    }
+    function draw(canvas,p,edge){
+      const w=canvas.clientWidth,h=canvas.clientHeight;
+      if(!w||!h)return;
+      const ctx=canvas.getContext('2d'),dpr=Math.min(devicePixelRatio||1,2);
+      if(canvas.width!==Math.round(w*dpr)||canvas.height!==Math.round(h*dpr)){
+        canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);
+      }
+      ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,h);
+      const t=visit||placeholders, compact=!pinned, finished=p>=.92;
+      const rows=t.rows,limit=Math.max(t.total||0,retry?.total||0,...rows.map(r=>r.end||0),1);
+      const unit=units.find(n=>limit/n<=60)||100;
+      const left=Math.max(85,w*.24),right=w-Math.max(74,w*.19),bar=right-left;
+      const rowH=h*.51/rows.length, first=h*.36;
+      const download=rows.findIndex(r=>r.label==='Download');
+      function fill(i){
+        if(t.cache && i<=download && !rows[i].milestone)return 0;
+        if(t.cache)return clamp(span(p,.10,.72)*(rows.length-download-1)-(i-download-1));
+        const a=i<download?.10:.62,b=i<download?.62:.72;
+        const count=i<download?download:rows.length-download;
+        return clamp(span(p,a,b)*count-(i<download?i:i-download));
+      }
+      const active=Math.max(0,rows.findIndex((r,i)=>(!t.cache||i>download)&&fill(i)<1));
+      const step=rows[active],fraction=fill(active);
+      const current=p>=.82?t.total:p>=.72&&t.total!=null?(rows.at(-1).end??t.total)+(t.total-(rows.at(-1).end??t.total))*span(p,.72,.82):p<=.10?0:step.start==null?null:step.start+(step.duration||0)*fraction;
+      const frame=canvas.parentElement;
+      if(!columns.has(canvas)) columns.set(canvas,[...frame.querySelectorAll('.trace-count,.trace-active,.trace-key')]);
+      const [counter,caption,key]=columns.get(canvas);
+      counter.textContent=visit&&current!=null?Math.round(current)+' ms':'— ms';
+      caption.textContent=restored?'Restored from back/forward cache':t.cache?'Served from browser cache':p<.1?'You requested this page':p>=.72?(t.slow?'Longest step · '+t.slow.label:'Delivery timings'):step.note||(step.label==='Build page'&&step.end!=null?'Your browser built the page · '+fmt(step.end)+' in':step.label+' · '+fmt(step.milestone?step.start:step.duration));
+      key.textContent='1 ■ = '+unit+' ms · measured in your browser';
+      for(const el of [counter,caption,key]) el.style.color=(el.offsetTop>edge*h?'#F2F1EB':'#10110E');
+      for(const dark of [false,true]){
+        const split=clamp(edge)*h,top=dark?split:0,bottom=dark?h:split;
+        if(bottom<=top)continue;
+        ctx.save();ctx.beginPath();ctx.rect(0,top,w,bottom-top);ctx.clip();
+        const accent=dark?'#C2F34B':'#496C21',ink=dark?'#F2F1EB':'#10110E';
+        ctx.font=Math.max(9,Math.min(13,w*.026))+'px monospace';ctx.fillStyle=ink;
+        const nodes=['YOU','DNS','CONNECT','SERVER'];
+        const point=i=>compact?[w*.12,h*(.04+i*.055)]:[w*(.08+.26*i),h*.17];
+        function line(a,b,dashed=false){
+          ctx.setLineDash(dashed?[3,3]:[]);ctx.beginPath();ctx.moveTo(...a);ctx.lineTo(...b);ctx.stroke();ctx.setLineDash([]);
+        }
+        const rail=compact?1:1-span(p,.72,.82);
+        if(rail&&!restored){
+          ctx.save();ctx.translate(0,-8*(1-rail));
+          ctx.strokeStyle=ink;ctx.globalAlpha=.23*rail;
+          const start=point(0),end=point(3),offset=compact?[12,0]:[0,12];
+          const back=pt=>pt.map((v,i)=>v+offset[i]);
+          line(start,end);line(end,back(end));line(back(end),back(start));
+          nodes.forEach((n,i)=>{const [x,y]=point(i);ctx.globalAlpha=rail;ctx.fillStyle=ink;ctx.fillText(n,compact?x+22:x-8,compact?y+3:y-10);ctx.fillRect(x-2,y-2,4,4)});
+          if(t.notes.some(n=>n.startsWith('Redirected'))&&step.label!=='Redirect'){ctx.globalAlpha=.28*rail;ctx.strokeStyle=ink;line(back(start),back(point(2)),true);ctx.globalAlpha=rail;}
+          const destinations={'Redirect':0,'Cache check':0,'DNS lookup':1,'Connect (TCP)':2,'Secure (TLS)':2,'Server answer':3,'Download':0};
+          const dest=r=>t.cache?0:(destinations[r.label]??(r.server?3:0));
+          const previous=point(active?dest(rows[active-1]):0),target=point(dest(step));
+          const k=inOut(span(fraction,0,.4)),returning=active>=download;
+          let x=previous[0]+(target[0]-previous[0])*k,y=previous[1]+(target[1]-previous[1])*k;
+          if(returning){x+=offset[0];y+=offset[1]}
+          if(step.note?.startsWith('Not cached at the edge')){const k=span(fraction,.4,.85);x+=compact?10*k:22*k; y+=compact?12*k:0;ctx.fillText('ORIGIN',compact?x+22:x-17,y+20);}
+          if(step.label==='Redirect'){const b=Math.sin(Math.PI*fraction);x+=b*(end[0]-start[0])*.67;y+=b*(end[1]-start[1])*.67-8*b;}
+          if(step.note&&step.duration===0)y-=8*Math.sin(Math.PI*k);
+          ctx.strokeStyle=accent;ctx.globalAlpha=rail;line(start,t.cache?start:returning?end:[x,y],!!step.note);
+          if(returning&&!t.cache)line(back(end),[x,y]);
+          if(!compact&&!restored){ctx.fillStyle=accent;ctx.fillRect(x-4,y-4,8,8)}
+          ctx.restore();
+        }
+        rows.forEach((r,i)=>{
+          const y=first+i*rowH,amount=span(fill(i),.4,1),value=r.milestone?r.start:r.duration;
+          const dim=finished&&t.slow&&r!==t.slow;
+          ctx.globalAlpha=dim?.55:1;ctx.fillStyle=ink;
+          ctx.fillText(r.label,5,y+4,left-9);
+          ctx.fillText(fmt(value),right+5,y+4,w-right-8);
+          ctx.strokeStyle=ink;ctx.globalAlpha=.15;line([left,y],[right,y],!visit);
+          function squares(record,part,offset,alpha){
+            if(!record||record.start==null||(!record.milestone&&!record.duration))return;
+            const n=record.milestone?1:Math.ceil(record.duration/unit), block=Math.max(1,Math.min(9,unit/limit*bar*.8,rowH*.45));
+            ctx.fillStyle=accent;ctx.globalAlpha=alpha;
+            const x=left+record.start/limit*bar;
+            // At subpixel density paint the equivalent continuous run.
+            if(n>bar){ctx.fillRect(x,y+offset-block/2,record.duration/limit*bar*part,block);return}
+            for(let j=0;j<Math.ceil(n*part);j++)ctx.fillRect(x+j*unit/limit*bar,y+offset-block/2,block,block);
+          }
+          squares(r,amount,0,retry?.25:dim?.5:1);
+          if(retry)squares(retry.rows.find(q=>q.label===r.label),replay,4,1);
+          if(finished&&t.slow===r){ctx.globalAlpha=1;ctx.strokeStyle=accent;ctx.strokeRect(left-2,y-rowH*.34,bar+3,rowH*.68);line([right,y],[right+4,y-4]);}
+        });
+        if(p>.72){ctx.globalAlpha=span(p,.72,.82);ctx.fillStyle=ink;for(let i=0;i<3;i++)ctx.fillText(Math.round(limit*i/2)+'',left+(bar-14)*i/2,h*.9);}
+        ctx.restore();
+      }
     }
 
-    function pitch(g, one, a, edge) {
-      g.lineWidth = one;
-      const r = 9.15 * PS, open = Math.acos(5.5 / 9.15);
-      for (const [color, alpha, y0, y1] of [[GREEN, .5, 0, edge], [PAPER, .24, edge, 1]]) {
-        if (y1 <= y0) continue;
-        g.save();
-        g.beginPath();
-        g.rect(0, y0, 1, y1 - y0);
-        g.clip();
-        g.globalAlpha = a * alpha;
-        g.strokeStyle = color;
-        g.beginPath();
-        g.rect(mx(0), my(0), 68 * PS, 52.5 * PS);
-        g.rect(mx(13.84), my(0), 40.32 * PS, 16.5 * PS);
-        g.rect(mx(24.84), my(0), 18.32 * PS, 5.5 * PS);
-        g.rect(mx(30.34), my(-2), 7.32 * PS, 2 * PS);
-        g.moveTo(mx(34) + r, my(52.5));
-        g.arc(mx(34), my(52.5), r, 0, Math.PI, true);
-        g.moveTo(mx(34) + r * Math.cos(Math.PI / 2 - open), my(11) + r * Math.sin(Math.PI / 2 - open));
-        g.arc(mx(34), my(11), r, Math.PI / 2 - open, Math.PI / 2 + open);
-        g.stroke();
-        g.fillStyle = color;
-        g.fillRect(mx(34) - one, my(11) - one, one * 2, one * 2);
-        g.restore();
-      }
-    }
-
-    /* p: scene progress. edge: the paper's lower edge in frame units; marks below it sit on ink. */
-    function draw(canvas, p, edge) {
-      const size = canvas.clientWidth;
-      if (!size) return;
-      const W = Math.round(size * Math.min(2, devicePixelRatio || 1));
-      if (canvas.width !== W) canvas.width = canvas.height = W;
-      const g = canvas.getContext('2d');
-      g.setTransform(1, 0, 0, 1, 0, 0);
-      g.clearRect(0, 0, W, W);
-      g.setTransform(W, 0, 0, W, 0, 0);
-      const one = 1 / size;
-      const lines = smooth(span(p, .55, .75));
-      if (lines) pitch(g, one, lines, edge);
-
-      for (const t of dots) {
-        if (t.carrier) continue;
-        const k = span(p, t.at, t.at + .12);
-        if (k >= 1) continue;
-        const s = t.s * (1 - .6 * k);
-        g.globalAlpha = 1 - k;
-        g.fillStyle = t.y > edge ? LIME : GREEN;
-        g.fillRect(t.x - s / 2, t.y - s / 2, s, s);
-      }
-
-      const lit = smooth(span(p, .86, .96));
-      let hi = null;
-      for (const m of movers) {
-        const k = inOut(span(p, m.at, m.at + .3));
-        const dx = m.tx - m.fx, dy = m.ty - m.fy, len = Math.hypot(dx, dy) || 1;
-        const bow = Math.sin(Math.PI * k) * .05;
-        const x = lerp(m.fx, m.tx, k) - dy / len * bow, y = lerp(m.fy, m.ty, k) + dx / len * bow;
-        const s = lerp(m.fs, m.ts, k);
-        let a = lerp(m.fs ? 1 : 0, m.goal ? 1 : .42, k);
-        if (!m.hi) a *= 1 - .35 * lit;
-        g.globalAlpha = a;
-        g.fillStyle = y > edge ? LIME : GREEN;
-        g.fillRect(x - s / 2, y - s / 2, s, s);
-        if (m.hi) hi = { x, y, s };
-      }
-      if (hi && lit) {
-        const pad = (3 + 5 * lit) * one, ly = leaderY - 8 * one;
-        g.globalAlpha = lit;
-        g.strokeStyle = hi.y > edge ? LIME : GREEN;
-        g.lineWidth = one;
-        g.strokeRect(hi.x - hi.s / 2 - pad, hi.y - hi.s / 2 - pad, hi.s + pad * 2, hi.s + pad * 2);
-        g.beginPath();
-        g.moveTo(hi.x, hi.y + hi.s / 2 + pad);
-        g.lineTo(hi.x, ly);
-        g.lineTo(.08, ly);
-        g.stroke();
-      }
-      g.globalAlpha = 1;
-    }
-
-    let pinned = false, frameTop = 0, stageH = 0, lastKey = '', leaderY = .83;
+    let pinned = false, frameTop = 0, stageH = 0, lastKey = '';
     function progress() {
       const r = story.getBoundingClientRect(), run = r.height - innerHeight;
       return run > 0 ? clamp(-r.top / run) : 0;
     }
     function scene() {
-      const p = progress(), size = fxCanvas.clientWidth, key = p.toFixed(4) + '|' + size;
+      const p = restored ? 1 : progress(), size = fxCanvas.clientWidth, key = p.toFixed(4) + '|' + size;
       if (key === lastKey) return;
       lastKey = key;
-      const lift = inOut(span(p, .55, .85));
+      const lift = inOut(span(p, .82, .92));
       paper.style.transform = lift ? `translate3d(0,${(-lift * 100).toFixed(3)}%,0)` : '';
       draw(fxCanvas, p, (stageH * (1 - lift) - frameTop) / size);
       for (const [els, curve, rise] of fades) {
@@ -754,14 +727,13 @@ html.tv-off,html.tv-off body,html.tv-off body::before{background:#10110E}
         for (const [els] of fades) for (const el of els) el.style.opacity = el.style.transform = '';
       }
       lastKey = '';
-      leaderY = caption.offsetTop / (inkFrame.clientWidth || 1);   // the leader ends just above the caption
       if (pinned) {
         stageH = stage.clientHeight;
         frameTop = fxFrame.getBoundingClientRect().top - stage.getBoundingClientRect().top + fxFrame.clientTop;
         scene();
       } else {
-        draw(paperCanvas, 0, 2);
-        draw(inkCanvas, 1, -1);
+        draw(paperCanvas, 1, 2);
+        if(retry)draw(inkCanvas, 1, -1);
       }
     }
     /* the header takes the ink tokens whenever the surface under it is ink */
@@ -780,24 +752,51 @@ html.tv-off,html.tv-off body,html.tv-off body::before{background:#10110E}
       queued = true;
       requestAnimationFrame(frame);
     }
-    function rebuild(img) {
-      try {
-        build(sample(img));
-      } catch (err) {
-        // a cross-origin portrait taints the canvas, so fall back to the monogram
-        build(sample(null));
-      }
-      layout();
+    function readVisit(){
+      visit=measure(performance.getEntriesByType('navigation')[0]);
+      updateText();layout();
     }
-
-    rebuild(null);
-    if (PORTRAIT_SRC) {
-      const img = new Image();
-      img.onload = () => rebuild(img);
-      img.src = PORTRAIT_SRC;
-    } else if (document.fonts) {
-      document.fonts.load('800 64px Inter').then(() => rebuild(null));
+    if(window.PerformanceObserver?.supportedEntryTypes?.includes('largest-contentful-paint')){
+      const observer=new PerformanceObserver(list=>{
+        const entries=list.getEntries();
+        if(entries.length)lcp=entries[entries.length-1].startTime;
+        if(visit)readVisit();
+      });
+      observer.observe({type:'largest-contentful-paint',buffered:true});
     }
+    if(document.readyState==='complete')setTimeout(readVisit,0);
+    else addEventListener('load',()=>setTimeout(readVisit,0),{once:true});
+    addEventListener('pageshow',event=>{
+      if(event.persisted){restored=true;readVisit();}
+    });
+    $('trace-retry').addEventListener('click',async event=>{
+      const button=event.currentTarget;
+      if(button.disabled)return;
+      button.disabled=true;
+      const status=$('trace-status');
+      try{
+        if(!/^https?:$/.test(location.protocol))throw Error('Open this page over HTTP or HTTPS to measure a second network request.');
+        status.textContent='Measuring a second request…';
+        const started=performance.now();
+        const url=new URL(location.href);url.hash='';
+        const response=await fetch(url,{cache:'no-store'});
+        await response.arrayBuffer();
+        await new Promise(resolve=>setTimeout(resolve,0));
+        const entries=performance.getEntriesByName(url.href,'resource');
+        const entry=entries.find(e=>e.initiatorType==='fetch'&&e.startTime>=started);
+        if(!entry)throw Error('The browser did not report a resource timing for this request.');
+        retry=measure(entry,true);ink.classList.add('has-retry');updateText();
+        status.textContent='Second request · '+fmt(retry.total)+' · network only. Original trace shown faintly.';
+        const begin=performance.now();
+        function animate(now){
+          replay=reducedQuery.matches?1:clamp((now-begin)/850);layout();
+          if(replay<1)requestAnimationFrame(animate);
+        }
+        requestAnimationFrame(animate);
+      }catch(error){status.textContent=error.message||'The second request could not be measured.';}
+      finally{button.disabled=false;}
+    });
+    layout();
     addEventListener('scroll', request, { passive: true });
     addEventListener('resize', () => { layout(); request(); });
     addEventListener('hashchange', () => setTimeout(request, 80));
@@ -805,15 +804,15 @@ html.tv-off,html.tv-off body,html.tv-off body::before{background:#10110E}
     reducedQuery.addEventListener('change', () => { layout(); request(); });
     request();
 
-    // small screens: the settled map crossfades in as it arrives
+    // Fade the finished trace into view on small screens.
     if ('IntersectionObserver' in window) {
       root.classList.add('js-story');
       const io = new IntersectionObserver(entries => {
         if (!entries[0].isIntersecting) return;
-        inkFrame.classList.add('in');
+        paperCanvas.parentElement.classList.add('in');
         io.disconnect();
       }, { threshold: .3 });
-      io.observe(inkFrame);
+      io.observe(paperCanvas.parentElement);
     }
 
     // keyboard: focus inside a covered layer scrolls the scene to the layer that owns it
@@ -1406,9 +1405,24 @@ var ICONS={
 };
 var IKEY={'Next.js':'frame','TypeScript':'ts','React':'react','Tailwind CSS':'style','Supabase':'db','MongoDB':'docs','Python':'term','OpenRouter':'route','Cloudinary':'cloud','Convex':'sync','Clerk':'lock'};
 function techIcon(s){return '<svg viewBox="0 0 24 24" aria-hidden="true">'+(ICONS[IKEY[s]]||ICONS.q)+'</svg>'}
+function flickstatPreview(note){
+  const shots=[
+      [39.5, 9.5, .34, 1], [36, 5.5, .41, 1], [50, 14, .07, 1], [22, 24, .04, 0], [45, 27, .03, 0],
+      [31, 18, .09, 0], [28, 8, .22, 0], [18, 13, .05, 0], [41, 20, .08, 0], [33, 30, .02, 0],
+      [54, 22, .03, 0], [26, 15, .11, 0], [38, 13, .16, 0], [47, 9, .12, 0], [30, 26, .03, 0],
+      [43, 6, .29, 0], [34, 35, .02, 0]
+    ];
+  const marks=shots.map(([x,y,xg,goal],i)=>
+    '<circle cx="'+x+'" cy="'+y+'" r="'+(.65+2*xg)+'" fill="currentColor" opacity="'+(goal?1:.55)+'"/>'+
+    (i===0?'<circle cx="'+x+'" cy="'+y+'" r="2.8" fill="none" stroke="currentColor" stroke-width=".35"/>':'')
+  ).join('');
+  return '<a class="shot" href="#flickstat" aria-label="Flickstat case study, sample map of 17 shots and 3 goals">'+
+    '<svg viewBox="-5 -6 78 63" width="95%" height="94%" aria-hidden="true"><g fill="none" stroke="currentColor" opacity=".45" stroke-width=".4"><rect width="68" height="52.5"/><rect x="13.84" width="40.32" height="16.5"/><rect x="24.84" width="18.32" height="5.5"/></g>'+marks+
+    '<text x="2" y="48" font-size="2.8" fill="currentColor">Sample match · 67′ goal · 0.34 xG</text></svg>'+note+'</a>';
+}
 function canvasHTML(p){
   var note='<span class="note">'+esc(p.note)+'</span>';
-  return '<div class="cv-top"><div class="cv-a">'+shotHTML(p.name,'','#'+p.slug,note)+'</div>'
+  return '<div class="cv-top"><div class="cv-a">'+(p.slug==='flickstat'?flickstatPreview(note):shotHTML(p.name,'','#'+p.slug,note))+'</div>'
    +'<div class="cv-info"><div class="cv-text"><h3 class="cv-a">'+esc(p.name)+'</h3><p class="cv-kind cv-a">'+esc(p.kind)+'</p><p class="cv-sum cv-a">'+esc(p.summary)+'</p></div>'
    +'<div class="cv-side"><ul class="chips cv-a" aria-label="Tech stack">'+p.stack.map(function(s){var t=(p.tips&&p.tips[s])||'Role to be added';return '<li><span class="ti" tabindex="0" aria-label="'+esc(s+': '+t)+'">'+techIcon(s)+'<span class="tip" aria-hidden="true"><b>'+esc(s)+'</b>'+esc(t)+'</span></span></li>'}).join('')+'</ul>'
    +'<div class="cv-actions cv-a"><a class="btn primary sm" href="#'+p.slug+'">Read the case study</a>'+linksHTML(p,'btn sm')+'</div></div></div></div>';
