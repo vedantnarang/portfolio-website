@@ -323,7 +323,7 @@ body:has(#home[hidden]) .hdr{background:var(--board)}
   .term-keys{gap:4px}
   .term-keys button{padding-inline:3px}
 }
-.floppy.in-flight{position:absolute;z-index:3;left:5%;top:50%;width:90%;margin-top:-46.8%;color:var(--carbon);pointer-events:none;transform-origin:center;text-align:left}
+.floppy.in-flight{position:absolute;z-index:3;left:5%;top:50%;width:90%;color:var(--carbon);pointer-events:none;transform-origin:top center;text-align:left}
 .drive .computer{transform-origin:center bottom}
 #ws .glass:focus-within{outline-offset:2px}
 #projects .glass :focus-visible{outline-color:var(--mist)}
@@ -1504,25 +1504,38 @@ function showDemo(){
   wires.animate([{strokeDashoffset:32},{strokeDashoffset:0}],{duration:700,easing:'ease-out'});
 }
 function insertDisk(button){
-  if(cartridge){cartridge.remove();cartridge=null}
+  if(cartridge){cartridge.cancel();cartridge=null}
   if(prefersQuiet.matches||!button.animate)return;
   const slot=$('.slot'),source=$('.floppy',button);
   const a=source.getBoundingClientRect(),b=slot.getBoundingClientRect();
   if(!a.width||b.top>innerHeight||b.bottom<0||a.bottom<0||a.top>innerHeight)return;
   const copy=source.cloneNode(true);
-  cartridge=copy;
   copy.setAttribute('aria-hidden','true');
   copy.classList.add('in-flight',PROJECTS[cur].slug);
   slot.append(copy);
-  const dx=a.left+a.width/2-b.left-b.width/2,dy=a.top+a.height/2-b.top-b.height/2;
-  const scale=a.width/copy.offsetWidth;
-  const flight=copy.animate([
-    {transform:'translate('+dx+'px,'+dy+'px) scale('+scale+')',opacity:.8},
-    {transform:'translateY(22%) perspective(420px) rotateX(57deg) rotateZ(-6deg)',opacity:1,offset:.59},
-    {transform:'translateY(10%) perspective(420px) rotateX(77deg)',opacity:1,offset:.85},
-    {transform:'scaleY(.015)',opacity:0}
-  ],{duration:560,easing:'cubic-bezier(.3,.05,.2,1)'});
-  flight.onfinish=flight.oncancel=()=>{copy.remove();if(cartridge===copy)cartridge=null};
+  const dx=a.left+a.width/2-b.left-b.width/2,dy=a.top-b.top-b.height/2;
+  const scale=source.offsetWidth/copy.offsetWidth;
+  const rotation=new DOMMatrix(getComputedStyle(source).transform);
+  const roll=Math.atan2(rotation.b,rotation.a)*180/Math.PI;
+  const lift=Math.min(68,Math.hypot(dx,dy)*.15);
+  // Sample a shallow arc once. The top edge stays anchored in the slot during insertion.
+  const frames=Array.from({length:33},(_,i)=>{
+    const t=i/32;
+    const u=Math.min(1,t/.75);
+    const travel=u*u*(3-2*u);
+    const remaining=1-travel;
+    const x=dx*remaining;
+    const y=dy*remaining-4*lift*travel*remaining;
+    const tilt=90*t*t*(3-2*t);
+    const size=scale+(1-scale)*travel;
+    return {
+      transform:`translate(${x}px,${y}px) perspective(1600px) rotateX(${tilt}deg) rotateZ(${roll*remaining}deg) scale(${size})`,
+      opacity:Math.min(1,(1-t)*12)
+    };
+  });
+  const flight=copy.animate(frames,{duration:680,fill:'forwards'});
+  cartridge=flight;
+  flight.onfinish=flight.oncancel=()=>{copy.remove();if(cartridge===flight)cartridge=null};
 }
 function openProject(i,viaCmd=false){
   cur=(i+PROJECTS.length)%PROJECTS.length;
