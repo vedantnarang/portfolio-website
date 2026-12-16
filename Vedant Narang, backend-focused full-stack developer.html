@@ -693,7 +693,7 @@ html.tv-off,html.tv-off body,html.tv-off body::before{background:#10110E}
   </script>
   <section class="sec sand" id="about">
     <div class="wrap">
-      <h2 class="sec-h">The short version, <span class="tone">and a year of commits.</span></h2>
+      <h2 class="sec-h">Who <span class="tone">I am</span></h2>
       <div class="about-grid">
         <div class="prose">
           <p>I’m a full-stack developer who builds web applications with the MERN stack and Next.js. Most of my work sits behind the interface: RESTful APIs, authentication flows, scrapers and data pipelines, and the workflows that hold an application together.</p>
@@ -728,7 +728,7 @@ html.tv-off,html.tv-off body,html.tv-off body::before{background:#10110E}
 
   <section class="sec" id="experience" aria-labelledby="career-title">
     <div class="wrap">
-      <h2 class="sec-h" id="career-title">From visitor passes <span class="tone">to a full-time offer.</span></h2>
+      <h2 class="sec-h" id="career-title">Where <span class="tone">I’ve worked</span></h2>
       <div class="career">
         <div class="stage">
           <button type="button" class="portrait" aria-label="Rotate the 3D character">
@@ -784,8 +784,8 @@ html.tv-off,html.tv-off body,html.tv-off body::before{background:#10110E}
     <div class="wrap">
       <div class="drive" id="ws">
         <div class="library">
-          <h2 id="drive-title">Pick a disk<span>.</span></h2>
-          <p>Load a project to try its demo.</p>
+          <h2 id="drive-title">What I’ve <span>built</span></h2>
+          <p>Choose a disk to try the demo on the TV.</p>
           <div class="disks" id="wsList" role="group" aria-label="Load a project"></div>
         </div>
         <div class="computer">
@@ -825,7 +825,7 @@ html.tv-off,html.tv-off body,html.tv-off body::before{background:#10110E}
 
   <section class="sec" id="skills">
     <div class="wrap">
-      <h2 class="sec-h">The stack, <span class="tone">JavaScript first.</span></h2>
+      <h2 class="sec-h">Tools <span class="tone">I use</span></h2>
       <div class="skills-grid">
         <div>
           <div class="helix" id="helix" aria-hidden="true"></div>
@@ -845,7 +845,7 @@ html.tv-off,html.tv-off body,html.tv-off body::before{background:#10110E}
   <section class="sec sand">
     <div class="wrap two">
       <div id="certifications">
-        <h2 class="sec-h sm">Certificates <span class="tone">on file.</span></h2>
+        <h2 class="sec-h sm">Certificates <span class="tone">I’ve earned</span></h2>
         <ul class="rows">
           <li><div><b>Database Programming with SQL</b><small>Oracle</small></div><time>Apr 2024</time></li>
           <li><div><b>Enterprise Networking, Security, and Automation</b><small>Cisco Networking Academy</small></div><time>Nov 2024</time></li>
@@ -854,7 +854,7 @@ html.tv-off,html.tv-off body,html.tv-off body::before{background:#10110E}
         </ul>
       </div>
       <div id="education">
-        <h2 class="sec-h sm">Education</h2>
+        <h2 class="sec-h sm">Where <span class="tone">I studied</span></h2>
         <div class="edu">
           <h3>Manipal University Jaipur</h3>
           <p>B.Tech in Computer Science and Engineering</p>
@@ -867,7 +867,7 @@ html.tv-off,html.tv-off body,html.tv-off body::before{background:#10110E}
 
   <section class="sec dark" id="contact">
     <div class="wrap">
-      <h2 class="sec-h">Have a role in mind? <span class="tone">Send a message.</span></h2>
+      <h2 class="sec-h">Get <span class="tone">in touch</span></h2>
       <div class="contact-grid">
         <form id="contactForm" class="commit" novalidate>
           <div class="commit-bar" aria-hidden="true"><b>COMMIT_EDITMSG</b><span>on branch inbox</span></div>
@@ -935,7 +935,7 @@ var EXT='<svg class="ext" viewBox="0 0 12 12" fill="none" stroke="currentColor" 
 
 /* ---------- project data ---------- */
 var PROJECTS=[
- {slug:'flickstat',diskLabel:'Flickstat',shortLabel:'Stats',name:'Flickstat',kind:'Football analytics platform',tone:'football analytics, live.',
+ {slug:'flickstat',diskLabel:'Flickstat',shortLabel:'Stats',name:'Flickstat',kind:'Football analytics platform',problemTitle:'Matching players across data sources',
   summary:'Over 2,000 people use Flickstat each week for football stats. I built the matching logic that connects player records across four data feeds.',
   stack:['Next.js','TypeScript','Tailwind CSS','Supabase','Python'],
   flow:['Multiple data sources','Python scrapers on cron','Name normalization','Supabase','Next.js interface'],
@@ -945,7 +945,7 @@ var PROJECTS=[
   problem:'Match and player data is spread across several sources that rarely agree with each other. The same player or club appears under different names, and the numbers go stale quickly. Flickstat pulls those sources into one consistent, current view.',
   roles:[['Next.js, TypeScript','The frontend and its data-rich components'],['Tailwind CSS','A clean, responsive interface'],['Supabase','The database behind every stat'],['Python','Web scrapers that run on cron jobs']],
   challenges:[['Keeping the data current','Python web scrapers run on cron jobs and continuously harvest match and player data from multiple sources.'],['One player, several spellings','Name normalization logic resolves entity conflicts across datasets, so every player and team maps to a single consistent entry in Supabase.'],['A lot of numbers on one screen','UI components built in Next.js, TypeScript, and Tailwind CSS surface live player and match statistics in a clean, responsive layout.']]},
- {slug:'ai-study-buddy',diskLabel:'AI Study Buddy',shortLabel:'Study',name:'AI Study Buddy',kind:'AI-powered study app',tone:'notes in, revision out.',
+ {slug:'ai-study-buddy',diskLabel:'AI Study Buddy',shortLabel:'Study',name:'AI Study Buddy',kind:'AI-powered study app',problemTitle:'Turning handwritten notes into study material',
   summary:'Handwritten notes become flashcards and quizzes. If a vision model times out or hits a rate limit, the next one takes over.',
   stack:['Next.js','React','MongoDB','OpenRouter','Cloudinary'],
   flow:['Notes, PDFs, images','Cloudinary upload','Three-model fallback chain','Flashcards, quizzes, summaries'],
@@ -955,7 +955,7 @@ var PROJECTS=[
   problem:'Study material arrives in messy formats, including handwritten pages and diagrams, and turning it into something you can revise from takes time. Free AI models can do the work, but they hit rate limits.',
   roles:[['Next.js, React','The application and its interface'],['MongoDB','Storage for users and generated material'],['OpenRouter','Access to free vision-capable models'],['Cloudinary','Image hosting for the vision pipeline']],
   challenges:[['Reading handwriting and diagrams','A multimodal vision pipeline uploads images to Cloudinary and passes their public URLs to vision models, which extract handwritten text and diagram content.'],['Rate limits on free models','A three-model fallback chain degrades gracefully: when one model is rate limited, the request moves on to the next.']]},
- {slug:'shared-wallet',diskLabel:'Shared Wallet',shortLabel:'Split',name:'Shared Wallet',kind:'Real-time expense sharing',tone:'who owes whom, in real time.',
+ {slug:'shared-wallet',diskLabel:'Shared Wallet',shortLabel:'Split',name:'Shared Wallet',kind:'Real-time expense sharing',problemTitle:'Keeping shared balances in sync',
   summary:'Friends can split bills and settle up in real time. A ledger tracks each pair of people so partial payments leave everyone else’s balance intact.',
   stack:['Next.js','React','Convex','Clerk','Tailwind CSS'],
   flow:['Group expense added','Convex real-time sync','2D ledger','Balances and settlements'],
@@ -965,7 +965,7 @@ var PROJECTS=[
   problem:'When several people add and settle expenses at the same moment, everyone’s balance has to stay correct, and it has to update for the whole group straight away.',
   roles:[['Next.js, React','The application and its interface'],['Convex','Real-time data and conflict handling'],['Clerk','Sign-in and user accounts'],['Tailwind CSS','Styling']],
   challenges:[['Working out who owes whom','A 2D ledger model tracks balances between every pair of people in a group and drives debt resolution.'],['Several people editing at once','Convex handles real-time synchronization and conflicts, which simplifies concurrency when multiple users update shared expenses.']]},
- {slug:'face-attendance',diskLabel:'Face Check',shortLabel:'Faces',name:'Face Recognition Attendance',kind:'Computer vision',tone:'one check-in per person.',
+ {slug:'face-attendance',diskLabel:'Face Check',shortLabel:'Faces',name:'Face Recognition Attendance',kind:'Computer vision',problemTitle:'Preventing fake and duplicate check-ins',
   summary:'A webcam can see the same face in hundreds of frames. I built an attendance system that checks for spoofs and skips duplicate entries.',
   stack:['Python','OpenCV','YOLOv8','cvzone'],
   flow:['Webcam frame','YOLOv8 spoof check','Face matching','Recent attendance check','Timestamped entry'],
@@ -974,7 +974,7 @@ var PROJECTS=[
   problem:'A camera can pick up a face on a phone screen. It can also keep seeing the same person after they have checked in. Both situations can put incorrect entries in an attendance log.',
   roles:[['Python and OpenCV','Capture and process video frames.'],['YOLOv8','Flag potential spoofs before face matching.'],['cvzone','Draw the result on the video feed.']],
   challenges:[['A face on a screen','I check the frame for signs of a spoof before comparing the face with stored encodings. A flagged frame stops there.'],['Many frames, one visit','After a match, I check for a recent entry before writing another timestamp.']]},
- {slug:'visitor-management',diskLabel:'Visitor Log',shortLabel:'Visits',name:'Visitor Management',kind:'Reception and check-in',tone:'from form to printed pass.',
+ {slug:'visitor-management',diskLabel:'Visitor Log',shortLabel:'Visits',name:'Visitor Management',kind:'Reception and check-in',problemTitle:'Replacing the paper visitor log',
   summary:'I built Barista’s visitor management system during my second year of college. One check-in creates a log entry and a printable ID card.',
   stack:['Node.js','Express','MongoDB','EJS'],
   flow:['Registration form','Express route','MongoDB visit record','Printable ID card'],
@@ -1086,16 +1086,16 @@ function renderProject(p){
   var others=PROJECTS.filter(function(o){return o!==p});
   pj.innerHTML='<div class="pj wrap">'
    +'<a class="back" href="#projects"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M10 6H2M5 3L2 6l3 3"/></svg>All projects</a>'
-   +'<h1>'+esc(p.name)+', <span class="tone">'+esc(p.tone)+'</span></h1>'
+   +'<h1>'+esc(p.name)+'</h1>'
    +'<dl class="meta"><div><dt>Role</dt><dd>'+esc(p.role)+'</dd></div>'+(p.timeline?'<div><dt>Timeline</dt><dd>'+esc(p.timeline)+'</dd></div>':'')+'<div><dt>Type</dt><dd>'+esc(p.kind)+'</dd></div><div><dt>Links</dt><dd>'+linksHTML(p,'')+'</dd></div></dl>'
    +projectCover(p)
-   +'<section class="pj-sec"><h2>Overview</h2><div class="prose"><p>'+esc(p.overview)+'</p></div></section>'
-   +'<section class="pj-sec"><h2>The problem</h2><div class="prose"><p>'+esc(p.problem)+'</p></div></section>'
-   +'<section class="pj-sec"><h2>Tech stack</h2><ul class="stk">'+p.roles.map(function(r){return '<li><b>'+esc(r[0])+'</b><span>'+esc(r[1])+'</span></li>'}).join('')+'</ul></section>'
-   +'<section class="pj-sec"><h2>Challenges, and how I solved them</h2><ul class="ch">'+p.challenges.map(function(c){return '<li><b>'+esc(c[0])+'</b><p>'+esc(c[1])+'</p></li>'}).join('')+'</ul></section>'
+   +'<section class="pj-sec"><h2>What I built</h2><div class="prose"><p>'+esc(p.overview)+'</p></div></section>'
+   +'<section class="pj-sec"><h2>'+esc(p.problemTitle)+'</h2><div class="prose"><p>'+esc(p.problem)+'</p></div></section>'
+   +'<section class="pj-sec"><h2>Tools I used</h2><ul class="stk">'+p.roles.map(function(r){return '<li><b>'+esc(r[0])+'</b><span>'+esc(r[1])+'</span></li>'}).join('')+'</ul></section>'
+   +'<section class="pj-sec"><h2>How I tackled the hard parts</h2><ul class="ch">'+p.challenges.map(function(c){return '<li><b>'+esc(c[0])+'</b><p>'+esc(c[1])+'</p></li>'}).join('')+'</ul></section>'
    +projectFlow(p)
-   +(p.live||p.github?'<section class="pj-sec"><h2>Links</h2><div class="cv-actions">'+linksHTML(p,'btn')+'</div></section>':'')
-   +'<h2 class="more-h">More projects</h2>'
+   +(p.live||p.github?'<section class="pj-sec"><h2>Explore the project</h2><div class="cv-actions">'+linksHTML(p,'btn')+'</div></section>':'')
+   +'<h2 class="more-h">Other projects I’ve built</h2>'
    +'<div class="cols">'+others.map(function(o){return '<a class="col" href="#'+o.slug+'" data-cursor="Open"><i class="plus" aria-hidden="true"></i><b>'+esc(o.name)+'</b><small>'+esc(o.kind)+'</small></a>'}).join('')+'</div>'
    +'</div>';
   if(motion)A({targets:'#project h1, #project .meta, #project .shot.big',translateY:[28,0],opacity:[0,1],delay:A.stagger(90,{start:revealDelay}),duration:800,easing:'cubicBezier(.2,.7,.2,1)'});
