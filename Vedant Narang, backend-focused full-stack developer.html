@@ -88,16 +88,10 @@ input,textarea{caret-color:var(--hi)}
 .menu-btn{display:none}
 .ext{width:.7em;height:.7em;flex:none}
 
-/* The delivery trace stays registered across paper and ink. */
+/* hero */
 .hero .tone{color:var(--lime)}
-.story{position:relative;background:var(--carbon)}
-.stage{position:relative}
-.layer-in{max-width:var(--max);margin-inline:auto;padding-inline:var(--pad);display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(40px,7vw,64px);align-items:center}
-.paper{position:relative;z-index:1;background:var(--board);color:var(--chalk);border-radius:0 0 24px 24px;padding-top:calc(var(--hdr) + clamp(48px,9vh,112px));padding-bottom:clamp(48px,8vh,88px)}
-.ink{position:relative;margin-top:-24px;padding-top:calc(24px + clamp(64px,10vw,112px));padding-bottom:clamp(16px,3vw,40px)}
-.fx{display:none}
-@media (min-width:961px){.layer-in{grid-template-columns:minmax(0,1fr) min(42vw,520px);gap:clamp(40px,5vw,88px)}}
-.hero h1{font-weight:650;font-size:clamp(1.9rem,9vw,6rem);line-height:.98;letter-spacing:-.035em;margin-bottom:clamp(28px,4.5vw,48px)}
+.hero{padding-top:calc(var(--hdr) + clamp(56px,11vh,128px));padding-bottom:clamp(48px,8vh,96px)}
+.hero h1{font-weight:650;font-size:clamp(2.7rem,8.1vw,6.6rem);line-height:.96;letter-spacing:-.04em;margin-bottom:clamp(36px,6vw,72px)}
 .ln{display:block;overflow:hidden;padding-bottom:.14em;margin-bottom:-.14em}
 .ln-i{display:block}
 .hero-terminal{display:inline-grid;place-items:center;width:1.38em;height:.68em;margin-right:.14em;vertical-align:.04em;background:var(--term);color:var(--mist)}
@@ -116,36 +110,19 @@ input,textarea{caret-color:var(--hi)}
 .intro-face{overflow:hidden;border-radius:16px;background:var(--board);padding-top:env(safe-area-inset-top,0px)}
 .intro-meter{position:absolute;left:12.5%;right:12.5%;bottom:0;height:12.5%;display:flex;align-items:center;justify-content:space-between;gap:16px;font:400 .8rem/1 var(--mono);color:var(--dim)}
 .intro-meter b{font:600 clamp(1.4rem,3vw,2.4rem)/1 var(--sans);letter-spacing:-.04em;color:var(--mist);font-variant-numeric:tabular-nums}
+@media(max-width:600px){.hero h1{font-size:clamp(2rem,8vw,3rem)}}
+.hero-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(28px,5vw,80px);align-items:end}
 .hero-intro{font-size:clamp(1.06rem,1.4vw,1.2rem);line-height:1.58;color:color-mix(in srgb,var(--chalk) 86%,var(--moss));max-width:34em;margin-bottom:26px}
 .hero-cta{display:flex;flex-wrap:wrap;gap:12px}
-.where{display:flex;flex-wrap:wrap;gap:8px 24px;color:var(--moss);font:400 .8rem/1.4 var(--mono);margin-bottom:20px}
+.where{display:flex;flex-direction:column;gap:8px;color:var(--moss);font:400 .8rem/1.4 var(--mono)}
 .where span{display:flex;align-items:center;gap:10px}
-/* the artwork frame: the same box on paper and on ink, a one-pixel rule and mono corner labels */
-.frame{position:relative;width:100%;max-width:520px;aspect-ratio:1;margin:0;border:1px solid var(--line)}
-.frame canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
-.flab{position:absolute;z-index:1;font:400 .68rem/1.2 var(--mono);letter-spacing:.02em;color:var(--moss);white-space:nowrap;font-variant-numeric:tabular-nums}
-.flab.tl{left:12px;top:11px}.flab.tr{right:12px;top:11px}.flab.bl{left:12px;bottom:11px}.flab.br{right:12px;bottom:11px}
-.shot-cap{position:absolute;z-index:1;left:8%;bottom:6.5%;font:400 .72rem/1.45 var(--mono);color:var(--moss)}
-.shot-cap b{display:block;font:600 1rem/1.2 var(--mono);color:var(--signal);font-variant-numeric:tabular-nums}
-.ink-h{font-weight:650;font-size:clamp(2rem,4.2vw,3.5rem);line-height:1.02;letter-spacing:-.03em;max-width:13ch;margin-bottom:20px}
-.ink-p{font-size:clamp(1.02rem,1.3vw,1.14rem);line-height:1.6;color:var(--moss);max-width:34em;margin-bottom:26px}
-.ink-p strong{color:var(--chalk);font-weight:600}
-.js-story .ink .frame canvas{opacity:0;transition:opacity .5s var(--ease-out)}
-.js-story .ink .frame.in canvas{opacity:1}
-html.pinned .story{height:200vh;height:200svh}
-html.pinned .stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;--fw:min(62vh,40vw,560px);--fw:min(62svh,40vw,560px)}
-html.pinned .paper,html.pinned .ink,html.pinned .fx{position:absolute;inset:0;margin:0;padding:var(--hdr) 0 0}
-html.pinned .ink{z-index:0}
-html.pinned .paper{will-change:transform}
-html.pinned .fx{display:block;z-index:2;pointer-events:none}
-html.pinned .layer-in{height:100%;grid-template-columns:minmax(0,1fr) var(--fw);gap:clamp(40px,5vw,88px)}
-html.pinned .frame{width:var(--fw);max-width:none}
-html.pinned .paper .frame canvas,html.pinned .ink .frame canvas{display:none}
-html.pinned .hero h1{font-size:clamp(2.4rem,4.6vw,4.5rem)}
-html.pinned .fx .frame{border-color:transparent}
 .pulse{width:8px;height:8px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 0 color-mix(in srgb,var(--lime) 60%,transparent);animation:pulse 2.4s infinite}
 @keyframes pulse{70%{box-shadow:0 0 0 9px transparent}100%{box-shadow:0 0 0 0 transparent}}
 .pin{width:8px;height:8px;border-radius:1px;background:var(--dim)}
+.now{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-top:clamp(40px,6vw,72px);padding:18px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);text-decoration:none;color:var(--moss);transition:color .2s var(--ease-out)}
+.now strong{color:var(--chalk);font-weight:700}
+.now:hover{color:var(--chalk)}
+.now-go{flex:none;color:var(--lime);font-weight:500;white-space:nowrap}
 
 /* sections */
 .sec{padding-block:clamp(80px,10.5vw,144px)}
@@ -401,7 +378,9 @@ html.tv-off,html.tv-off body,html.tv-off body::before{background:#10110E}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 
 @media (max-width:960px){
-  .about-grid,.skills-grid,.two,.contact-grid{grid-template-columns:minmax(0,1fr)}
+  .hero-row,.about-grid,.skills-grid,.two,.contact-grid{grid-template-columns:minmax(0,1fr)}
+  .hero-row{align-items:start}
+  .hero-row .where{order:2}
   .ll{flex-direction:column}
   .node-next{width:auto;height:34px;border-left:0;border-top:1px dashed var(--line);writing-mode:horizontal-tb}
   .node{flex-direction:column}
@@ -432,6 +411,7 @@ html.tv-off,html.tv-off body,html.tv-off body::before{background:#10110E}
   .cv-info{grid-template-columns:minmax(0,1fr);align-items:start}
   .ws-canvas .note{max-width:150px;font-size:.66rem}
   .ws-canvas .shot{height:clamp(150px,calc(100vh - 650px),240px);height:clamp(150px,calc(100svh - 650px),240px)}
+  .now{flex-direction:column;align-items:flex-start;gap:8px}
   .facts div,.sk div,.stk li{grid-template-columns:minmax(0,1fr);gap:2px}
   .rows li{flex-direction:column;gap:4px}
   .gal{grid-template-columns:minmax(0,1fr)}
@@ -448,18 +428,6 @@ html.tv-off,html.tv-off body,html.tv-off body::before{background:#10110E}
   .ptr.live i{opacity:1;left:50%}
   *{transition-duration:.01ms !important}
 }
-
-.trace-count,.trace-active,.trace-key{position:absolute;left:3%;font:500 clamp(10px,1.1vw,13px)/1.35 var(--mono);color:var(--chalk)}
-.trace-count{left:auto;right:3%;top:2%;font:650 clamp(18px,2.6vw,34px)/1 var(--sans);font-variant-numeric:tabular-nums}
-.trace-active{top:26%;max-width:95%}.trace-key{bottom:2%;font-size:clamp(9px,1vw,12px)}
-html.pinned .paper .frame>span,html.pinned .ink .frame>span{display:none}
-.trace-raw{background:var(--board);color:var(--chalk);padding:1rem var(--pad);font:400 .85rem/1.6 var(--mono)}
-.trace-raw summary{cursor:pointer;min-height:44px}.trace-raw table{border-collapse:collapse;width:min(100%,48rem)}.trace-raw caption,.trace-raw th,.trace-raw td{text-align:left;padding:.4em;border-bottom:1px solid var(--line)}
-#trace-status{font:400 .8rem/1.4 var(--mono);margin-top:1em}
-html:not(.pinned) .ink .frame{display:none} @media(prefers-reduced-motion:no-preference){html.js-story:not(.pinned) .paper canvas{opacity:0;transition:opacity .5s var(--ease-out)}html.js-story:not(.pinned) .paper .in canvas{opacity:1}}
-html:not(.pinned) .paper .frame{aspect-ratio:4/5} html:not(.pinned) .ink.has-retry .frame{display:block;aspect-ratio:4/5} html:not(.pinned) .ink.has-retry canvas{opacity:1}
-html:not(.pinned) .trace-active{top:25%}
-@media(prefers-reduced-motion:reduce){.story *{transition:none!important}}
 </style>
 </head>
 <body>
@@ -470,9 +438,9 @@ html:not(.pinned) .trace-active{top:25%}
     <a class="brand" href="#top">Vedant Narang</a>
     <button class="btn sm menu-btn" id="menuBtn" aria-expanded="false" aria-controls="nav">Menu</button>
     <nav class="nav" id="nav" aria-label="Main">
-      <a href="#projects">Projects</a>
       <a href="#about">About</a>
       <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
       <a href="#skills">Skills</a>
       <a href="#contact">Contact</a>
       <button class="btn sm" type="button" data-resume>Download resume</button>
@@ -481,347 +449,50 @@ html:not(.pinned) .trace-active{top:25%}
 </header>
 
 <main id="home">
-  <section class="hero story" id="top">
-    <div class="stage">
-      <div class="paper">
-        <div class="layer-in">
-          <div class="hero-copy">
-            <h1><span class="ln"><span class="ln-i">Your visit,</span></span><span class="ln tone"><span class="ln-i"><span class="hero-terminal" aria-hidden="true"><span class="prompt-glyph">&gt;</span></span><span class="hw">traced.</span></span></span></h1>
-            <div class="where">Vedant Narang · Backend-focused developer</div>
-            <p class="hero-intro">This page timed its own trip to you. Every square below is a slice of it. Measured in your browser. Nothing leaves it.</p>
-            <div class="hero-cta">
-              <a class="btn primary" href="#projects">See projects</a>
-              <a class="btn" href="#contact">Send a message</a>
-            </div>
-          </div>
-<div class="frame"><canvas aria-hidden="true"></canvas><span class="trace-count"></span><span class="trace-active"></span><span class="trace-key"></span><noscript><p>Example trace. Turn on JavaScript to see your own.</p><pre>You → DNS → Server
-You ← Page ← Response</pre></noscript></div>
-        </div>
+  <section class="hero" id="top"><div class="wrap">
+    <h1>
+      <span class="ln"><span class="ln-i">Backend-focused</span></span>
+      <span class="ln tone"><span class="ln-i"><span class="hero-terminal" aria-hidden="true"><span class="prompt-glyph">&gt;</span></span><span class="hw">full-stack</span> <span class="hw">developer.</span></span></span>
+    </h1>
+    <div class="hero-row">
+      <div class="where">
+        <span><i class="pin"></i>Gurugram, India</span>
+        <span><i class="pulse"></i>Open to remote</span>
       </div>
-      <div class="ink dark">
-        <div class="layer-in">
-          <div class="ink-copy">
-            <h2 class="ink-h" data-fade="head">Your visit, <span class="tone">in numbers.</span></h2>
-            <p class="ink-p" id="trace-summary" data-fade="head">Waiting for browser timings.</p>
-            <div class="hero-cta" data-fade="cta"><a class="btn primary" href="#projects">See how I make that faster →</a><button class="btn" id="trace-retry" type="button">Trace again</button></div>
-            <p id="trace-status" role="status"></p>
-          </div>
-          <figure class="frame"><canvas aria-hidden="true"></canvas><span class="trace-count"></span><span class="trace-active"></span><span class="trace-key"></span>
-          </figure>
+      <div>
+        <p class="hero-intro">I’m Vedant Narang. I build web applications end to end with Next.js and the MERN stack, and most of my attention goes to what sits behind the interface: REST APIs, data pipelines, and authentication.</p>
+        <div class="hero-cta">
+          <a class="btn primary" href="#projects">See projects</a>
+          <a class="btn" href="#contact">Send a message</a>
         </div>
-      </div>
-      <div class="fx" aria-hidden="true">
-        <div class="layer-in"><div></div><div class="frame"><canvas aria-hidden="true"></canvas><span class="trace-count"></span><span class="trace-active"></span><span class="trace-key"></span></div></div>
       </div>
     </div>
-  </section>
+    <a class="now" href="#flickstat">
+      <span><strong>Flickstat</strong>, my football analytics platform, is live and used by <strong>2,000+ people every week</strong>.</span>
+      <span class="now-go">Read the case study</span>
+    </a>
+  </div></section>
 
-  <details class="trace-raw dark"><summary>Raw timings</summary><p id="trace-facts"></p><p id="trace-notes"></p><table><caption>Your visit, in numbers</caption><thead><tr><th>Step</th><th>Start</th><th>Duration</th></tr></thead><tbody id="trace-rows"></tbody></table></details>
   <script>
-  /* Browser-reported delivery timings drive the scroll scene. */
+  /* the header takes the ink tokens whenever the surface under it is ink */
   (() => {
-    const story = document.querySelector('.story');
-    if (!story) return;
-    const root = document.documentElement;
-    const stage = story.querySelector('.stage');
-    const paper = story.querySelector('.paper');
-    const ink = story.querySelector('.ink');
-    const fxCanvas = story.querySelector('.fx canvas');
-    const fxFrame = fxCanvas.parentElement;
-    const paperCanvas = paper.querySelector('.frame canvas');
-    const inkFrame = ink.querySelector('.frame');
-    const inkCanvas = inkFrame.querySelector('canvas');
     const hdr = document.querySelector('.hdr');
-    const group = name => [...story.querySelectorAll(`[data-fade="${name}"]`)];
-    const fades = [
-      [group('portrait'), p => 1 - smooth(span(p, .25, .45)), 0],
-      [group('labels'), p => smooth(span(p, .6, .75)), 0],
-      [group('head'), p => smooth(span(p, .85, .94)), 16],
-      [group('cta'), p => smooth(span(p, .92, .98)), 12]
-    ];
-    const pinQuery = matchMedia('(min-width: 961px) and (min-height: 600px)');
-    const reducedQuery = matchMedia('(prefers-reduced-motion: reduce)');
-
-    const clamp = value => Math.max(0,Math.min(1,value));
-    const span = (p,a,b) => clamp((p-a)/(b-a));
-    const smooth = t => t*t*(3-2*t);
-    const inOut = t => t<.5 ? 4*t*t*t : 1-4*(1-t)**3;
-    const $ = id => document.getElementById(id);
-    const fmt = n => n==null ? 'not reported' : Number(n.toFixed(2))+' ms';
-    const units=[1,2,5,10,20,50,100];
-    let visit=null,retry=null,lcp=null,restored=false,replay=1;
-    const columns=new WeakMap();
-    function measure(entry,network=false){
-      const origin=network ? entry.startTime : entry?.activationStart||0;
-      const time=v=>Number.isFinite(v)&&v>0 ? Math.max(0,v-origin) : null;
-      const interval=(label,a,b)=>{
-        const start=time(a), end=time(b);
-        return {label,start,end,duration:start!=null&&end!=null&&b>=a ? end-start:null};
-      };
-      const e=entry||{};
-      const rows=[];
-      if(e.redirectEnd>e.redirectStart && !network) rows.push({...interval('Redirect',e.redirectStart,e.redirectEnd),start:Math.max(0,e.redirectStart-origin),duration:Math.max(0,e.redirectEnd-origin)-Math.max(0,e.redirectStart-origin)});
-      rows.push(interval('Cache check',e.fetchStart,e.domainLookupStart),interval('DNS lookup',e.domainLookupStart,e.domainLookupEnd),
-        interval('Connect (TCP)',e.connectStart,e.secureConnectionStart||e.connectEnd),interval('Secure (TLS)',e.secureConnectionStart,e.connectEnd),
-        interval('Server answer',e.requestStart,e.responseStart));
-      for(const step of e.serverTiming||[]){
-        rows.push({label:step.name,start:null,end:null,duration:step.duration>0?step.duration:null,server:true});
-      }
-      rows.push(interval('Download',e.responseStart,e.responseEnd));
-      if(!network){
-        rows.push(interval('Build page',e.responseEnd,e.domInteractive));
-        for(const [label,value] of [['First paint',performance.getEntriesByType('paint').find(x=>x.name==='first-contentful-paint')?.startTime],['Main content',lcp]]){
-          rows.push({label,start:time(value),end:time(value),duration:null,milestone:true});
-        }
-      }
-      const total=network?time(e.responseEnd):Math.max(time(lcp)||0,time(e.domInteractive)||0,time(e.loadEventEnd)||0)||null;
-      const cache=e.deliveryType==='cache'||(e.transferSize===0&&e.decodedBodySize>0);
-      const local=location.protocol==='file:';
-      const miss=(e.serverTiming||[]).some(x=>x.name==='cdn-cache'&&x.description.toUpperCase()==='MISS');
-      const facts=[e.nextHopProtocol,e.type,cache?'browser cache':'',local?'local file':''].filter(Boolean);
-      const notes=[];
-      for(const r of rows){
-        if(r.label==='Redirect') r.note='Redirected first · '+fmt(r.duration);
-        if(!local&&!cache&&r.duration===0&&r.label==='DNS lookup') r.note='Address already known, skipped';
-        if(!local&&!cache&&r.duration===0&&r.label==='Connect (TCP)') r.note='No connection setup measured';
-        if(r.label==='Connect (TCP)'&&r.duration===0&&rows.find(x=>x.label==='Secure (TLS)')?.duration===0) r.note='Connection already open, skipped';
-        if(miss&&r.label==='Server answer') r.note='Not cached at the edge, fetched from origin.';
-        if(r.note) notes.push(r.note);
-      }
-      if(cache) notes.push('Your browser already had this page.');
-      const slow=rows.filter(r=>!r.server&&r.duration>0).sort((a,b)=>b.duration-a.duration)[0];
-      return {rows,total,cache,facts,notes,slow};
-    }
-    const placeholders=measure(null);
-    function updateText(){
-      const t=visit||placeholders;
-      $('trace-summary').textContent=restored?'Restored from back/forward cache: nothing was fetched.':t.total==null?'Total time not reported.':fmt(t.total)+' from click to content.'+(t.slow?' Slowest measured part: '+t.slow.label+', '+fmt(t.slow.duration)+'. That’s the part I work on.':'');
-      $('trace-facts').textContent=t.facts.join(' · ');
-      $('trace-notes').textContent=t.notes.join(' · ');
-      const body=$('trace-rows');body.replaceChildren();
-      function row(values){
-        const tr=body.insertRow();
-        for(const value of values) tr.insertCell().textContent=value;
-      }
-      for(const data of [t,...retry?[retry]:[]]){
-        for(const r of data.rows) row([(data===retry?'Retry · ':'')+r.label,fmt(r.start),r.milestone?'milestone':fmt(r.duration)]);
-      }
-      if(retry) row(['Retry · Build and paint','network only','network only']);
-    }
-    function draw(canvas,p,edge){
-      const w=canvas.clientWidth,h=canvas.clientHeight;
-      if(!w||!h)return;
-      const ctx=canvas.getContext('2d'),dpr=Math.min(devicePixelRatio||1,2);
-      if(canvas.width!==Math.round(w*dpr)||canvas.height!==Math.round(h*dpr)){
-        canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);
-      }
-      ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,h);
-      const t=visit||placeholders, compact=!pinned, finished=p>=.92;
-      const rows=t.rows,limit=Math.max(t.total||0,retry?.total||0,...rows.map(r=>r.end||0),1);
-      const unit=units.find(n=>limit/n<=60)||100;
-      const left=Math.max(85,w*.24),right=w-Math.max(74,w*.19),bar=right-left;
-      const rowH=h*.51/rows.length, first=h*.36;
-      const download=rows.findIndex(r=>r.label==='Download');
-      function fill(i){
-        if(t.cache && i<=download && !rows[i].milestone)return 0;
-        if(t.cache)return clamp(span(p,.10,.72)*(rows.length-download-1)-(i-download-1));
-        const a=i<download?.10:.62,b=i<download?.62:.72;
-        const count=i<download?download:rows.length-download;
-        return clamp(span(p,a,b)*count-(i<download?i:i-download));
-      }
-      const active=Math.max(0,rows.findIndex((r,i)=>(!t.cache||i>download)&&fill(i)<1));
-      const step=rows[active],fraction=fill(active);
-      const current=p>=.82?t.total:p>=.72&&t.total!=null?(rows.at(-1).end??t.total)+(t.total-(rows.at(-1).end??t.total))*span(p,.72,.82):p<=.10?0:step.start==null?null:step.start+(step.duration||0)*fraction;
-      const frame=canvas.parentElement;
-      if(!columns.has(canvas)) columns.set(canvas,[...frame.querySelectorAll('.trace-count,.trace-active,.trace-key')]);
-      const [counter,caption,key]=columns.get(canvas);
-      counter.textContent=visit&&current!=null?Math.round(current)+' ms':'— ms';
-      caption.textContent=restored?'Restored from back/forward cache':t.cache?'Served from browser cache':p<.1?'You requested this page':p>=.72?(t.slow?'Longest step · '+t.slow.label:'Delivery timings'):step.note||(step.label==='Build page'&&step.end!=null?'Your browser built the page · '+fmt(step.end)+' in':step.label+' · '+fmt(step.milestone?step.start:step.duration));
-      key.textContent='1 ■ = '+unit+' ms · measured in your browser';
-      for(const el of [counter,caption,key]) el.style.color=(el.offsetTop>edge*h?'#F2F1EB':'#10110E');
-      for(const dark of [false,true]){
-        const split=clamp(edge)*h,top=dark?split:0,bottom=dark?h:split;
-        if(bottom<=top)continue;
-        ctx.save();ctx.beginPath();ctx.rect(0,top,w,bottom-top);ctx.clip();
-        const accent=dark?'#C2F34B':'#496C21',ink=dark?'#F2F1EB':'#10110E';
-        ctx.font=Math.max(9,Math.min(13,w*.026))+'px monospace';ctx.fillStyle=ink;
-        const nodes=['YOU','DNS','CONNECT','SERVER'];
-        const point=i=>compact?[w*.12,h*(.04+i*.055)]:[w*(.08+.26*i),h*.17];
-        function line(a,b,dashed=false){
-          ctx.setLineDash(dashed?[3,3]:[]);ctx.beginPath();ctx.moveTo(...a);ctx.lineTo(...b);ctx.stroke();ctx.setLineDash([]);
-        }
-        const rail=compact?1:1-span(p,.72,.82);
-        if(rail&&!restored){
-          ctx.save();ctx.translate(0,-8*(1-rail));
-          ctx.strokeStyle=ink;ctx.globalAlpha=.23*rail;
-          const start=point(0),end=point(3),offset=compact?[12,0]:[0,12];
-          const back=pt=>pt.map((v,i)=>v+offset[i]);
-          line(start,end);line(end,back(end));line(back(end),back(start));
-          nodes.forEach((n,i)=>{const [x,y]=point(i);ctx.globalAlpha=rail;ctx.fillStyle=ink;ctx.fillText(n,compact?x+22:x-8,compact?y+3:y-10);ctx.fillRect(x-2,y-2,4,4)});
-          if(t.notes.some(n=>n.startsWith('Redirected'))&&step.label!=='Redirect'){ctx.globalAlpha=.28*rail;ctx.strokeStyle=ink;line(back(start),back(point(2)),true);ctx.globalAlpha=rail;}
-          const destinations={'Redirect':0,'Cache check':0,'DNS lookup':1,'Connect (TCP)':2,'Secure (TLS)':2,'Server answer':3,'Download':0};
-          const dest=r=>t.cache?0:(destinations[r.label]??(r.server?3:0));
-          const previous=point(active?dest(rows[active-1]):0),target=point(dest(step));
-          const k=inOut(span(fraction,0,.4)),returning=active>=download;
-          let x=previous[0]+(target[0]-previous[0])*k,y=previous[1]+(target[1]-previous[1])*k;
-          if(returning){x+=offset[0];y+=offset[1]}
-          if(step.note?.startsWith('Not cached at the edge')){const k=span(fraction,.4,.85);x+=compact?10*k:22*k; y+=compact?12*k:0;ctx.fillText('ORIGIN',compact?x+22:x-17,y+20);}
-          if(step.label==='Redirect'){const b=Math.sin(Math.PI*fraction);x+=b*(end[0]-start[0])*.67;y+=b*(end[1]-start[1])*.67-8*b;}
-          if(step.note&&step.duration===0)y-=8*Math.sin(Math.PI*k);
-          ctx.strokeStyle=accent;ctx.globalAlpha=rail;line(start,t.cache?start:returning?end:[x,y],!!step.note);
-          if(returning&&!t.cache)line(back(end),[x,y]);
-          if(!compact&&!restored){ctx.fillStyle=accent;ctx.fillRect(x-4,y-4,8,8)}
-          ctx.restore();
-        }
-        rows.forEach((r,i)=>{
-          const y=first+i*rowH,amount=span(fill(i),.4,1),value=r.milestone?r.start:r.duration;
-          const dim=finished&&t.slow&&r!==t.slow;
-          ctx.globalAlpha=dim?.55:1;ctx.fillStyle=ink;
-          ctx.fillText(r.label,5,y+4,left-9);
-          ctx.fillText(fmt(value),right+5,y+4,w-right-8);
-          ctx.strokeStyle=ink;ctx.globalAlpha=.15;line([left,y],[right,y],!visit);
-          function squares(record,part,offset,alpha){
-            if(!record||record.start==null||(!record.milestone&&!record.duration))return;
-            const n=record.milestone?1:Math.ceil(record.duration/unit), block=Math.max(1,Math.min(9,unit/limit*bar*.8,rowH*.45));
-            ctx.fillStyle=accent;ctx.globalAlpha=alpha;
-            const x=left+record.start/limit*bar;
-            // At subpixel density paint the equivalent continuous run.
-            if(n>bar){ctx.fillRect(x,y+offset-block/2,record.duration/limit*bar*part,block);return}
-            for(let j=0;j<Math.ceil(n*part);j++)ctx.fillRect(x+j*unit/limit*bar,y+offset-block/2,block,block);
-          }
-          squares(r,amount,0,retry?.25:dim?.5:1);
-          if(retry)squares(retry.rows.find(q=>q.label===r.label),replay,4,1);
-          if(finished&&t.slow===r){ctx.globalAlpha=1;ctx.strokeStyle=accent;ctx.strokeRect(left-2,y-rowH*.34,bar+3,rowH*.68);line([right,y],[right+4,y-4]);}
-        });
-        if(p>.72){ctx.globalAlpha=span(p,.72,.82);ctx.fillStyle=ink;for(let i=0;i<3;i++)ctx.fillText(Math.round(limit*i/2)+'',left+(bar-14)*i/2,h*.9);}
-        ctx.restore();
-      }
-    }
-
-    let pinned = false, frameTop = 0, stageH = 0, lastKey = '';
-    function progress() {
-      const r = story.getBoundingClientRect(), run = r.height - innerHeight;
-      return run > 0 ? clamp(-r.top / run) : 0;
-    }
-    function scene() {
-      const p = restored ? 1 : progress(), size = fxCanvas.clientWidth, key = p.toFixed(4) + '|' + size;
-      if (key === lastKey) return;
-      lastKey = key;
-      const lift = inOut(span(p, .82, .92));
-      paper.style.transform = lift ? `translate3d(0,${(-lift * 100).toFixed(3)}%,0)` : '';
-      draw(fxCanvas, p, (stageH * (1 - lift) - frameTop) / size);
-      for (const [els, curve, rise] of fades) {
-        const o = curve(p);
-        for (const el of els) {
-          el.style.opacity = o.toFixed(3);
-          el.style.transform = rise && o < 1 ? `translateY(${((1 - o) * rise).toFixed(1)}px)` : '';
-        }
-      }
-    }
-    function layout() {
-      const want = pinQuery.matches && !reducedQuery.matches;
-      if (want !== pinned) {
-        pinned = want;
-        root.classList.toggle('pinned', pinned);
-        paper.style.transform = '';
-        for (const [els] of fades) for (const el of els) el.style.opacity = el.style.transform = '';
-      }
-      lastKey = '';
-      if (pinned) {
-        stageH = stage.clientHeight;
-        frameTop = fxFrame.getBoundingClientRect().top - stage.getBoundingClientRect().top + fxFrame.clientTop;
-        scene();
-      } else {
-        draw(paperCanvas, 1, 2);
-        if(retry)draw(inkCanvas, 1, -1);
-      }
-    }
-    /* the header takes the ink tokens whenever the surface under it is ink */
+    if (!hdr) return;
+    let queued = false;
     function headerTone() {
+      queued = false;
       const under = document.elementsFromPoint(8, hdr.offsetHeight / 2).find(el => !hdr.contains(el));
       hdr.classList.toggle('dark', !!under?.closest('.dark'));
-    }
-    let queued = false;
-    function frame() {
-      queued = false;
-      if (pinned) scene();
-      headerTone();
     }
     function request() {
       if (queued) return;
       queued = true;
-      requestAnimationFrame(frame);
+      requestAnimationFrame(headerTone);
     }
-    function readVisit(){
-      visit=measure(performance.getEntriesByType('navigation')[0]);
-      updateText();layout();
-    }
-    if(window.PerformanceObserver?.supportedEntryTypes?.includes('largest-contentful-paint')){
-      const observer=new PerformanceObserver(list=>{
-        const entries=list.getEntries();
-        if(entries.length)lcp=entries[entries.length-1].startTime;
-        if(visit)readVisit();
-      });
-      observer.observe({type:'largest-contentful-paint',buffered:true});
-    }
-    if(document.readyState==='complete')setTimeout(readVisit,0);
-    else addEventListener('load',()=>setTimeout(readVisit,0),{once:true});
-    addEventListener('pageshow',event=>{
-      if(event.persisted){restored=true;readVisit();}
-    });
-    $('trace-retry').addEventListener('click',async event=>{
-      const button=event.currentTarget;
-      if(button.disabled)return;
-      button.disabled=true;
-      const status=$('trace-status');
-      try{
-        if(!/^https?:$/.test(location.protocol))throw Error('Open this page over HTTP or HTTPS to measure a second network request.');
-        status.textContent='Measuring a second request…';
-        const started=performance.now();
-        const url=new URL(location.href);url.hash='';
-        const response=await fetch(url,{cache:'no-store'});
-        await response.arrayBuffer();
-        await new Promise(resolve=>setTimeout(resolve,0));
-        const entries=performance.getEntriesByName(url.href,'resource');
-        const entry=entries.find(e=>e.initiatorType==='fetch'&&e.startTime>=started);
-        if(!entry)throw Error('The browser did not report a resource timing for this request.');
-        retry=measure(entry,true);ink.classList.add('has-retry');updateText();
-        status.textContent='Second request · '+fmt(retry.total)+' · network only. Original trace shown faintly.';
-        const begin=performance.now();
-        function animate(now){
-          replay=reducedQuery.matches?1:clamp((now-begin)/850);layout();
-          if(replay<1)requestAnimationFrame(animate);
-        }
-        requestAnimationFrame(animate);
-      }catch(error){status.textContent=error.message||'The second request could not be measured.';}
-      finally{button.disabled=false;}
-    });
-    layout();
     addEventListener('scroll', request, { passive: true });
-    addEventListener('resize', () => { layout(); request(); });
+    addEventListener('resize', request);
     addEventListener('hashchange', () => setTimeout(request, 80));
-    pinQuery.addEventListener('change', () => { layout(); request(); });
-    reducedQuery.addEventListener('change', () => { layout(); request(); });
     request();
-
-    // Fade the finished trace into view on small screens.
-    if ('IntersectionObserver' in window) {
-      root.classList.add('js-story');
-      const io = new IntersectionObserver(entries => {
-        if (!entries[0].isIntersecting) return;
-        paperCanvas.parentElement.classList.add('in');
-        io.disconnect();
-      }, { threshold: .3 });
-      io.observe(paperCanvas.parentElement);
-    }
-
-    // keyboard: focus inside a covered layer scrolls the scene to the layer that owns it
-    story.addEventListener('focusin', e => {
-      if (!pinned) return;
-      const r = story.getBoundingClientRect(), top = scrollY + r.top, p = progress();
-      if (ink.contains(e.target) && p < .96) scrollTo({ top: top + r.height - innerHeight });
-      else if (paper.contains(e.target) && p > .5) scrollTo({ top });
-    });
   })();
   </script>
 
@@ -911,13 +582,6 @@ You ← Page ← Response</pre></noscript></div>
       copy.removeAttribute('id');
       for (const node of copy.querySelectorAll('[id]')) node.removeAttribute('id');
       copy.inert = true;
-      // cloneNode copies canvases blank: paint the halftone into the copy
-      const drawn = hero.querySelectorAll('canvas');
-      copy.querySelectorAll('canvas').forEach((canvas, i) => {
-        canvas.width = drawn[i].width;
-        canvas.height = drawn[i].height;
-        canvas.getContext('2d').drawImage(drawn[i], 0, 0);
-      });
       face.append(copy);
 
       const rise = play(deck, [
@@ -950,39 +614,6 @@ You ← Page ← Response</pre></noscript></div>
     Promise.race([fontsLoaded, new Promise(resolve => setTimeout(resolve, 800))]).then(start, start);
   })();
   </script>
-  <section class="sec dark" id="projects">
-    <div class="wrap">
-      <h2 class="sec-h">Things I’ve built, <span class="tone">open on the bench.</span></h2>
-      <div class="ws" id="ws">
-        <div class="ws-bar">
-          <span><span class="sq" aria-hidden="true"><i></i><i></i><i></i></span>portfolio / workspace / <span id="wsPath">flickstat</span></span>
-          <span id="wsState">ready</span>
-        </div>
-        <div class="ws-body">
-          <div class="ws-side">
-            <div class="ws-list" id="wsList" role="tablist" aria-label="Projects"></div>
-            <div class="ws-prog"><span id="wsCount">1 of 5 opened</span><div><i id="wsBar"></i></div></div>
-          </div>
-          <div class="ws-main">
-            <div class="ws-canvas" id="wsCanvas" role="tabpanel" aria-live="polite"></div>
-            <div class="ws-term">
-              <div class="term-log" id="termLog" aria-hidden="true"></div>
-              <form class="term-in" id="termForm" autocomplete="off">
-                <label for="termInput" aria-hidden="true">❯</label>
-                <input id="termInput" type="text" placeholder="try: open flickstat" aria-label="Workspace terminal. Type help for commands." spellcheck="false" autocapitalize="off">
-                <div class="term-keys">
-                  <button type="button" data-cmd="next">next</button>
-                  <button type="button" data-cmd="help">help</button>
-                  <button type="button" data-cmd="clear">clear</button>
-                </div>
-              </form>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <section class="sec sand" id="about">
     <div class="wrap">
       <h2 class="sec-h">The short version, <span class="tone">and a year of commits.</span></h2>
@@ -1049,6 +680,39 @@ You ← Page ← Response</pre></noscript></div>
         </article>
         <div class="ptr" aria-hidden="true"><i></i></div>
         <div class="null" aria-hidden="true">null</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec dark" id="projects">
+    <div class="wrap">
+      <h2 class="sec-h">Things I’ve built, <span class="tone">open on the bench.</span></h2>
+      <div class="ws" id="ws">
+        <div class="ws-bar">
+          <span><span class="sq" aria-hidden="true"><i></i><i></i><i></i></span>portfolio / workspace / <span id="wsPath">flickstat</span></span>
+          <span id="wsState">ready</span>
+        </div>
+        <div class="ws-body">
+          <div class="ws-side">
+            <div class="ws-list" id="wsList" role="tablist" aria-label="Projects"></div>
+            <div class="ws-prog"><span id="wsCount">1 of 5 opened</span><div><i id="wsBar"></i></div></div>
+          </div>
+          <div class="ws-main">
+            <div class="ws-canvas" id="wsCanvas" role="tabpanel" aria-live="polite"></div>
+            <div class="ws-term">
+              <div class="term-log" id="termLog" aria-hidden="true"></div>
+              <form class="term-in" id="termForm" autocomplete="off">
+                <label for="termInput" aria-hidden="true">❯</label>
+                <input id="termInput" type="text" placeholder="try: open flickstat" aria-label="Workspace terminal. Type help for commands." spellcheck="false" autocapitalize="off">
+                <div class="term-keys">
+                  <button type="button" data-cmd="next">next</button>
+                  <button type="button" data-cmd="help">help</button>
+                  <button type="button" data-cmd="clear">clear</button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -1405,24 +1069,9 @@ var ICONS={
 };
 var IKEY={'Next.js':'frame','TypeScript':'ts','React':'react','Tailwind CSS':'style','Supabase':'db','MongoDB':'docs','Python':'term','OpenRouter':'route','Cloudinary':'cloud','Convex':'sync','Clerk':'lock'};
 function techIcon(s){return '<svg viewBox="0 0 24 24" aria-hidden="true">'+(ICONS[IKEY[s]]||ICONS.q)+'</svg>'}
-function flickstatPreview(note){
-  const shots=[
-      [39.5, 9.5, .34, 1], [36, 5.5, .41, 1], [50, 14, .07, 1], [22, 24, .04, 0], [45, 27, .03, 0],
-      [31, 18, .09, 0], [28, 8, .22, 0], [18, 13, .05, 0], [41, 20, .08, 0], [33, 30, .02, 0],
-      [54, 22, .03, 0], [26, 15, .11, 0], [38, 13, .16, 0], [47, 9, .12, 0], [30, 26, .03, 0],
-      [43, 6, .29, 0], [34, 35, .02, 0]
-    ];
-  const marks=shots.map(([x,y,xg,goal],i)=>
-    '<circle cx="'+x+'" cy="'+y+'" r="'+(.65+2*xg)+'" fill="currentColor" opacity="'+(goal?1:.55)+'"/>'+
-    (i===0?'<circle cx="'+x+'" cy="'+y+'" r="2.8" fill="none" stroke="currentColor" stroke-width=".35"/>':'')
-  ).join('');
-  return '<a class="shot" href="#flickstat" aria-label="Flickstat case study, sample map of 17 shots and 3 goals">'+
-    '<svg viewBox="-5 -6 78 63" width="95%" height="94%" aria-hidden="true"><g fill="none" stroke="currentColor" opacity=".45" stroke-width=".4"><rect width="68" height="52.5"/><rect x="13.84" width="40.32" height="16.5"/><rect x="24.84" width="18.32" height="5.5"/></g>'+marks+
-    '<text x="2" y="48" font-size="2.8" fill="currentColor">Sample match · 67′ goal · 0.34 xG</text></svg>'+note+'</a>';
-}
 function canvasHTML(p){
   var note='<span class="note">'+esc(p.note)+'</span>';
-  return '<div class="cv-top"><div class="cv-a">'+(p.slug==='flickstat'?flickstatPreview(note):shotHTML(p.name,'','#'+p.slug,note))+'</div>'
+  return '<div class="cv-top"><div class="cv-a">'+shotHTML(p.name,'','#'+p.slug,note)+'</div>'
    +'<div class="cv-info"><div class="cv-text"><h3 class="cv-a">'+esc(p.name)+'</h3><p class="cv-kind cv-a">'+esc(p.kind)+'</p><p class="cv-sum cv-a">'+esc(p.summary)+'</p></div>'
    +'<div class="cv-side"><ul class="chips cv-a" aria-label="Tech stack">'+p.stack.map(function(s){var t=(p.tips&&p.tips[s])||'Role to be added';return '<li><span class="ti" tabindex="0" aria-label="'+esc(s+': '+t)+'">'+techIcon(s)+'<span class="tip" aria-hidden="true"><b>'+esc(s)+'</b>'+esc(t)+'</span></span></li>'}).join('')+'</ul>'
    +'<div class="cv-actions cv-a"><a class="btn primary sm" href="#'+p.slug+'">Read the case study</a>'+linksHTML(p,'btn sm')+'</div></div></div></div>';
@@ -1639,8 +1288,8 @@ function replayLog(){
     A({targets:pth,strokeDashoffset:[L,0],delay:250+(ps.length-1-i)*130,duration:520,easing:EZ,complete:function(){pth.style.strokeDasharray=keep;pth.style.strokeDashoffset=''}})});
 }
 function scrollFx(){
-  var prog=$('#prog'),ws=$('#ws'),tick=false;
-  /* scroll-linked: progress line, workspace settling into place, helix spin. The hero has its own scene. */
+  var prog=$('#prog'),hero=$('.hero'),h1=$('.hero h1'),ws=$('#ws'),tick=false;
+  /* scroll-linked: progress line, hero drift, workspace settling into place, helix spin */
   function frame(){
     tick=false;
     var y=window.scrollY,vh=window.innerHeight,max=document.documentElement.scrollHeight-vh;
@@ -1648,6 +1297,8 @@ function scrollFx(){
     if(!motion)return;
     hScroll=y*.0032;
     if(!home.hidden){
+      var hh=hero.offsetHeight;
+      if(y<hh){h1.style.translate='0 '+(y*.2).toFixed(1)+'px';h1.style.opacity=(1-y/hh*.8).toFixed(3)}
       var r=ws.getBoundingClientRect();
       if(r.top<vh&&r.bottom>0){var q=Math.max(0,Math.min(1,(vh-r.top)/(vh*.6)));q=1-Math.pow(1-q,3);ws.style.scale=(.93+.07*q).toFixed(4);ws.style.translate='0 '+((1-q)*40).toFixed(1)+'px'}
     }else{
