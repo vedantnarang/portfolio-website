@@ -369,6 +369,20 @@ body:has(#home[hidden]) .hdr{background:var(--board)}
 .edu p{color:var(--moss);margin-top:4px}
 .edu .grad{color:var(--chalk);font-weight:700;margin-top:14px}
 
+/* The camera doubles as a small, interactive pixel landscape. */
+.channel{display:grid;align-items:center;gap:clamp(38px,6vw,90px)}
+.channel .sec-h{margin-bottom:24px}
+.channel p{max-width:43ch;font-size:clamp(1.05rem,1.5vw,1.24rem);line-height:1.6;margin-bottom:28px}
+.camera{width:100%;max-width:580px;justify-self:center;background:none;border:0;padding:0;cursor:pointer}
+.camera canvas{display:block;width:100%;height:auto;image-rendering:pixelated;transform:rotate(-4deg);filter:drop-shadow(0 14px 10px color-mix(in srgb,var(--carbon) 16%,transparent))}
+.camera span{display:block;margin-top:22px;color:var(--moss);font-size:.9rem}
+@media(min-width:761px){.channel{grid-template-columns:1fr 1.2fr}}
+@media(prefers-reduced-motion:no-preference){
+  .camera canvas{transition:transform .45s var(--ease-out)}
+  .camera:is(:hover,:focus-visible) canvas{transform:rotate(-1deg) translateY(-4px)}
+  .camera:active canvas{transform:scale(.97)}
+}
+
 /* contact */
 .contact-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(40px,7vw,112px);align-items:start}
 .field{margin-bottom:18px}
@@ -857,6 +871,155 @@ html.tv-off,html.tv-off body,html.tv-off body::before{background:#10110E}
       </div>
     </div>
   </section>
+
+  <section class="sec" id="youtube" aria-labelledby="channel-title">
+    <div class="wrap channel">
+      <div>
+        <h2 class="sec-h" id="channel-title">Life <span class="tone">off the clock</span></h2>
+        <p>When I close my laptop, I like to pick up a camera. My lifestyle videos on YouTube are a little window into my day.</p>
+        <a class="btn primary" href="https://www.youtube.com/@vedantnarang" target="_blank" rel="noopener">
+          <svg width="22" height="16" viewBox="0 0 22 16" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M4 .7Q11 0 18 .7Q21 .9 21.4 4Q22 8 21.4 12Q21 15 18 15.3Q11 16 4 15.3Q1 15 .6 12Q0 8 .6 4Q1 1 4 .7M9 4.6v6.8L15 8Z"/></svg>
+          Watch on YouTube
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9"/></svg>
+        </a>
+      </div>
+      <button type="button" class="camera" aria-describedby="camera-scene">
+        <canvas width="896" height="576" aria-hidden="true"></canvas>
+        <span>Tap the camera to change the light</span>
+      </button>
+      <span hidden id="camera-scene" aria-live="polite"></span>
+    </div>
+  </section>
+  <script>
+  (() => {
+    const camera=document.querySelector('#youtube .camera');
+    const ctx=camera.querySelector('canvas').getContext('2d');
+    ctx.scale(4,4);
+    const ink='#161817',black='#090b0d',metal='#bdbfb5',paper='#fffbea',lime='#c2f34b';
+    function rect(x,y,w,h,c){
+      ctx.fillStyle=c;
+      ctx.fillRect(Math.round(x),Math.round(y),w,h);
+    }
+    function disc(x,y,r,c){
+      for(let j=-r;j<=r;j++){
+        const d=Math.round(Math.sqrt(r*r-j*j));
+        rect(x-d,y+j,d*2+1,1,c);
+      }
+    }
+    function dial(x,w){
+      rect(x,5,w,10,ink);
+      rect(x+1,4,w-2,2,metal);
+      for(let i=2;i<w;i+=3)rect(x+i,6,1,7,'#686960');
+    }
+    dial(22,30);
+    dial(156,31);
+    rect(193,9,17,5,ink);
+    rect(195,7,13,4,lime);
+    rect(2,30,220,12,ink);
+    rect(4,32,216,7,metal);
+    rect(12,13,200,125,black);
+    rect(8,17,208,117,ink);
+    rect(10,15,204,118,'#343634');
+    rect(11,16,202,113,ink);
+    rect(10,16,204,20,'#85877e');
+    rect(12,14,200,18,metal);
+    rect(13,14,198,2,paper);
+    rect(11,33,202,2,'#555750');
+    rect(18,19,27,13,ink);
+    rect(21,21,21,9,black);
+    rect(23,22,9,5,'#475858');
+    rect(24,22,4,2,paper);
+    for(let i=0;i<6;i++)rect(53+i*3,22,1,6,ink);
+    ctx.font='bold 7px monospace';
+    ctx.fillStyle=ink;
+    ctx.fillText('VN / 01',119,26);
+    rect(161,18,46,13,ink);
+    for(let i=0;i<14;i++)rect(164+i*3,20,1,9,'#666961');
+    rect(15,40,148,88,'#454843');
+    rect(16,41,146,87,black);
+    for(let y=41;y<128;y+=3)for(let x=167;x<211;x+=3)rect(x,y,1,1,'#373936');
+    function key(x,y,r,c){
+      disc(x,y+1,r+1,black);
+      disc(x,y-1,r,'#70736b');
+      disc(x,y,r,c);
+    }
+    key(178,50,7,'#383b37');
+    disc(178,50,4,'#ff6142');
+    key(199,50,7,'#383b37');
+    for(let i=-2;i<=2;i+=2)rect(196,50+i,7,1,paper);
+    key(188,85,19,'#383b37');
+    key(188,85,10,lime);
+    for(let j=-5;j<=5;j++)rect(185,85+j,9-Math.floor(Math.abs(j)*1.6),1,ink);
+    for(const sign of [-1,1]){
+      rect(187,85+sign*15,3,1,paper);
+      rect(188+sign*15,84,1,3,paper);
+    }
+    rect(175,115,26,6,black);
+    rect(177,117,15,2,lime);
+
+    const scenes=[
+      ['Sunset','#8078ae','#e29892','#ffad77','#ffca81','#ffe99c','#ac6870','#643e5b','#272639'],
+      ['Night','#142044','#1d315c','#264677','#38618a','#527ea3','#33486a','#202944','#101729'],
+      ['Morning','#519ead','#72bfc8','#96d5d1','#bde4ce','#f8e8ae','#76a7a2','#426f74','#173b46']
+    ];
+    function expose(index){
+      const [name,...colors]=scenes[index];
+      ctx.save();
+      ctx.translate(21,46);
+      ctx.beginPath();ctx.rect(0,0,136,77);ctx.clip();
+      let seed=19;
+      function random(n){seed=seed*16807%2147483647;return Math.floor(seed*n/2147483647)}
+      [0,10,19,26,34].forEach((y,i)=>rect(0,y,136,50,colors[i]));
+      if(index===1){
+        for(let i=0;i<44;i++)rect(random(136),random(38),1,1,paper);
+        disc(92,17,8,paper);disc(89,14,7,colors[1]);
+      }else{
+        disc(92,32-index*6,12,paper);
+        for(const [x,y,w] of [[5,21,35],[62,30,23],[105,14,34],[22,9,21]]){
+          rect(x,y,w,1,paper);rect(x+w*.3,y-2,Math.floor(w*.5),2,colors[4]);
+          rect(x+w*.5,y-3,5,1,colors[4]);
+        }
+      }
+      seed=71;
+      for(let layer=0;layer<3;layer++){
+        for(let x=-2;x<136;){
+          const w=4+random(5+layer*7),y=35+layer*14+random(12);
+          const c=colors[5+layer];
+          rect(x,y,w,77-y,c);
+          if(random(2))rect(x+2,y-3,3,4,c);
+          for(let a=x+2;a<x+w-1;a+=4)for(let b=y+3;b<77;b+=5)
+            if(random(4)===0)rect(a,b,2,2,index===1?'#ffe58e':colors[4]);
+          x+=w;
+        }
+      }
+      const near=colors[7];
+      rect(28,14,3,60,near);
+      for(const y of [17,22]){
+        rect(21,y,16,1,near);
+        for(const x of [23,34])rect(x,y-2,2,3,near);
+        for(let x=0;x<136;x++)rect(x,y-2+(x<29?(x-29)*.28:(x-29)*(152-x)*.003),1,1,near);
+      }
+      for(const [x,y] of [[64,17],[70,13],[57,14]]){
+        rect(x,y,2,1,near);rect(x+2,y+1,1,1,near);rect(x+3,y,2,1,near);
+      }
+      rect(0,67,136,2,near);
+      for(let x=0;x<136;x+=9)rect(x,69,1,8,near);
+      for(const x of [5,130])for(const y of [5,71]){
+        rect(x===5?x:x-6,y,7,1,paper);rect(x,y===5?y:y-6,1,7,paper);
+      }
+      disc(17,10,2,'#ff4927');
+      ctx.fillStyle=paper;ctx.fillText('REC',22,12);
+      rect(69,61,58,10,near);
+      ctx.fillStyle=paper;
+      ctx.fillText('@vedantnarang',71,68);
+      ctx.restore();
+      document.getElementById('camera-scene').textContent=name+' over the city';
+    }
+    let scene=0;
+    expose(scene);
+    camera.addEventListener('click',()=>{scene=(scene+1)%scenes.length;expose(scene)});
+  })();
+  </script>
 
   <section class="sec dark" id="contact">
     <div class="wrap">
