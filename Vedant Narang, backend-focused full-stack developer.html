@@ -759,19 +759,12 @@ html.tv-off,html.tv-off body,html.tv-off body::before{background:#10110E}
               <p>I traced that handoff into WCGT360 and tested timesheets, approvals and expense reports for more than 100 internal users.</p>
             </article>
           </li>
-          <li data-stage="Final year">
-            <article>
-              <h3>Square Yards</h3>
-              <p class="job">Software Development Intern · Started March 2026</p>
-              <p>I joined the team building an AI image generation tool for interior designers. My first job was turning Figma designs into working screens in Next.js.</p>
-              <p>Those screens led me to the part of the product I wanted to work on next. What happens after a designer clicks Generate?</p>
-            </article>
-          </li>
           <li data-stage="Full-time">
             <article>
               <h3>Square Yards</h3>
-              <p class="job">Full-time Engineer</p>
-              <p>I accepted a pre-placement offer (PPO) to join Square Yards full-time. I went from building screens to taking responsibility for what happened after that click.</p>
+              <p class="job">Software Development Intern &rarr; Full-time Engineer</p>
+              <p>I joined Square Yards in March 2026 as an intern, building Next.js interfaces for an AI image generation tool for interior designers.</p>
+              <p><strong>I earned a pre-placement offer (PPO)</strong> and stayed at Square Yards as a full-time engineer.</p>
               <p>I work on the Node.js code that checks who’s signed in, secures requests to AI providers and delivers the finished images through a CDN.</p>
             </article>
           </li>
@@ -1155,16 +1148,17 @@ function life(seed){
   },95);
 }
 
-/* A small voxel model in world units. Feet stay planted across all four builds. */
+/* A small voxel model in world units. Feet stay planted across all three builds. */
 function buildCharacter(stage){
   const blocks=[];
   function box(x,y,z,w,h,d,colour){blocks.push({x,y,z,w,h,d,colour})}
   const ink=0x1d2024, hair=0x17151b, shine=0x302d34, skin=0xc9855c, blush=0xae6245;
   const lime=0xc2f34b, white=0xfff9e9, navy=0x263449, denim=0x42597b;
-  const jacket=[lime,0x83b4bf,ink,navy][stage];
-  const legs=stage===0?denim:stage===2?0x576275:navy;
-  const waist=8+stage*.45, shoulder=waist+7, head=shoulder+6;
-  const offset=(3-stage)*.45;
+  const jacket=[lime,0x83b4bf,navy][stage];
+  const legs=stage===0?denim:navy;
+  const growth=stage===2?3:stage;
+  const waist=8+growth*.45, shoulder=waist+7, head=shoulder+6;
+  const offset=(3-growth)*.45;
 
   // Plinth, trainers, trouser cuffs and sleeves.
   box(0,-1,0,16,1.6,13,ink);
@@ -1173,12 +1167,12 @@ function buildCharacter(stage){
   for(const side of [-1,1]){
     const x=side*2.1;
     box(x,waist/2,0,3.7,waist,4,legs);
-    box(x,1,.7,3.9,2,6,stage===3?hair:ink);
-    box(x,.35,.7,4,.7,6.1,stage===3?ink:white);
+    box(x,1,.7,3.9,2,6,stage===2?hair:ink);
+    box(x,.35,.7,4,.7,6.1,stage===2?ink:white);
     box(x,2.35,0,3.8,.7,4.1,stage===0?navy:legs);
     box(side*5.25,waist+3,0,2.5,7,4,jacket);
     box(side*5.25,waist-.65,.2,2.35,2.5,3.4,skin);
-    box(side*5.25,waist+.25,0,2.6,1,4.15,stage===3?white:jacket);
+    box(side*5.25,waist+.25,0,2.6,1,4.15,stage===2?white:jacket);
     if(stage===0){
       box(side*3,waist+4,0,1.25,6.5,5.6,navy);
       box(side*3,waist+2,2.9,1.25,.8,.35,white);
@@ -1196,9 +1190,6 @@ function buildCharacter(stage){
     }
     box(0,waist+2.4,2.95,2.4,2.8,.4,white);
     box(0,waist+3,3.18,1.65,.6,.1,navy);
-  }else if(stage===2){
-    for(const [x,y] of [[-1,1],[-.4,.4],[-1,-.2],[.7,-.2],[1.4,-.2]])
-      box(x,waist+3.3+y,2.6,.75,.65,.25,lime);
   }else{
     box(0,waist+3.5,2.55,2.7,7,.3,white);
     box(0,shoulder-2,2.8,1,4,.3,ink);
@@ -1207,12 +1198,12 @@ function buildCharacter(stage){
     box(2.8,waist+3.7,2.75,1.4,.6,.3,lime);
   }
 
-  // Keep the same tapered jaw and side part through all four chapters.
+  // Keep the same tapered jaw and side part through all three chapters.
   function face(x,y,z,w,h,d,colour){box(x,head+y,z+offset,w,h,d,colour)}
   box(0,shoulder+.4,0,4,3,4,skin);
   face(0,1.3,0,9.6,6.4,8,skin);
   face(0,-2.65,0,8.7,1.5,8,skin);
-  const stubble=[skin,0xb57854,0x97634c,0xaa7051][stage];
+  const stubble=[skin,0xb57854,0xaa7051][stage];
   face(0,-3.7,0,7.4,1,7.95,stubble);
   face(0,-4.35,.2,5.6,.7,7.5,stubble);
 
@@ -1238,9 +1229,9 @@ function buildCharacter(stage){
     face(side*3.35,-1.24,4.02,1,.42,.12,blush);
   }
   face(0,-.85,4.32,1.1,1.25,1,skin);
-  const smile=stage===3?1.1:1.65, lip=0x632f29;
-  face(0,-2.65,4.08,smile*2,stage===3 ? .38 : .95,.26,lip);
-  if(stage!==3)face(0,-2.52,4.23,2.75,.48,.12,white);
+  const smile=stage===2?1.1:1.65, lip=0x632f29;
+  face(0,-2.65,4.08,smile*2,stage===2 ? .38 : .95,.26,lip);
+  if(stage!==2)face(0,-2.52,4.23,2.75,.48,.12,white);
   for(const side of [-1,1])face(side*(smile+.23),-2.26,4.08,.52,.43,.26,lip);
   return blocks;
 }
@@ -1251,7 +1242,7 @@ function portraitRenderer(canvas){
   const size=canvas.width, unit=size/36;
   const image=ctx.createImageData(size,size);
   const depth=new Float32Array(size*size);
-  const models=[0,1,2,3].map(buildCharacter);
+  const models=[0,1,2].map(buildCharacter);
   function quad(center,u,v,colour,light){
     const [x,y,z]=center;
     const det=u[0]*v[1]-u[1]*v[0];
@@ -1313,7 +1304,7 @@ function careerStory(){
   function queue(){if(!frame)frame=requestAnimationFrame(paint)}
   function select(i){
     if(i===index)return;
-    const pose=[-.45,.36,-.31,-.24][i];
+    const pose=[-.45,.36,-.24][i];
     target=pose;
     if(index<0||reduce.matches){
       visibleStage=i;
