@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import dynamic from "next/dynamic";
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { GO_TO } from "@/components/keyboard/shortcuts";
 
 /* Loaded on the first `?` only — the listener itself stays tiny, so every
@@ -47,6 +47,11 @@ function moveRow(delta: 1 | -1): boolean {
 }
 
 export function HotkeyListener() {
+  const pathname = usePathname();
+  return pathname === "/" ? null : <RepositoryHotkeys />;
+}
+
+function RepositoryHotkeys() {
   const router = useRouter();
   const [helpOpen, setHelpOpen] = useState(false);
 

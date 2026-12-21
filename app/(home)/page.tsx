@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { PortfolioWidth } from "@/components/home/shared/portfolio-width";
+import { Hero } from "@/components/home/hero/hero";
 
 export const metadata: Metadata = {
   title: { absolute: "Vedant Narang, backend-focused full-stack developer" },
@@ -14,11 +14,7 @@ export default function HomePage(): React.JSX.Element {
       tabIndex={-1}
       className="portfolio-focus scroll-mt-header-offset pt-header-offset [&_[id]]:scroll-mt-header-offset"
     >
-      <section id="top">
-        <PortfolioWidth className="py-section">
-          <h1 className="text-display-mobile opening:text-display">Vedant Narang</h1>
-        </PortfolioWidth>
-      </section>
+      <Hero />
     </main>
   );
 }
