@@ -10,12 +10,13 @@ export function observeReveals(root: HTMLElement, motion: MediaQueryList): () =>
       observer.unobserve(target);
       if (!motion.matches) continue;
       const heading = target.matches("h2");
+      const stagger = Number(target.getAttribute("data-stagger-ms") ?? 80);
       const items = heading ? [target] : Array.from(target.children);
       items.forEach((item, index) => {
         const animation = item.animate(
           [{ opacity: 0, transform: heading ? "translateY(26px)" : "translateY(24px)" },
            { opacity: 1, transform: "translateY(0)" }],
-          { duration: heading ? 850 : 720, delay: index * 80, easing: "cubic-bezier(.2,.7,.2,1)", fill: "backwards" },
+          { duration: heading ? 850 : 720, delay: index * stagger, easing: "cubic-bezier(.2,.7,.2,1)", fill: "backwards" },
         );
         running.add(animation);
         animation.onfinish = () => running.delete(animation);
