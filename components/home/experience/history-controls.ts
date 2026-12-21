@@ -28,15 +28,15 @@ export function bindHistory(
     frame = 0;
     const rect = history.getBoundingClientRect();
     if (!rect.height) return;
-    if (rect.top > window.innerHeight && active === 0) return;
-    if (rect.bottom < 0 && active === steps.length - 1 && rail.style.transform === "scaleY(1)") return;
-    const { line } = readingPosition();
+    const inView = rect.top < window.innerHeight && rect.bottom > 0;
+    const line = inView ? readingPosition().line : 0;
     let next = 0;
     for (let i = 1; i < steps.length; i++) {
       if (steps[i].getBoundingClientRect().top <= line) next = i;
     }
     const progress = Math.max(0, Math.min(1, (line - rect.top) / rect.height));
-    rail.style.transform = `scaleY(${progress})`;
+    const transform = `scaleY(${progress})`;
+    if (rail.style.transform !== transform) rail.style.transform = transform;
     if (next === active) return;
     active = next;
     steps.forEach((step, index) => {

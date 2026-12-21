@@ -46,6 +46,20 @@
   --color-wallet: #93d9ff;
   --color-camera: #d7b6ff;
   --color-visitor: #ffd370;
+  --color-portrait-ink: #1d2024;
+  --color-portrait-hair: #17151b;
+  --color-portrait-shine: #302d34;
+  --color-portrait-skin: #c9855c;
+  --color-portrait-blush: #ae6245;
+  --color-portrait-white: #fff9e9;
+  --color-portrait-navy: #263449;
+  --color-portrait-denim: #42597b;
+  --color-portrait-shirt: #83b4bf;
+  --color-portrait-trim: #90bc35;
+  --color-portrait-lapel: #43506a;
+  --color-portrait-shadow: #b57854;
+  --color-portrait-beard: #aa7051;
+  --color-portrait-lip: #632f29;
 }
 
 @theme {
