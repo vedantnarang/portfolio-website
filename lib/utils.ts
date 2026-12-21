@@ -1,10 +1,12 @@
 import { clsx, type ClassValue } from "clsx";
 import { extendTailwindMerge } from "tailwind-merge";
 
-// Distinguish the portfolio's text sizes from text colors when merging overrides.
+// Keep custom layout and type tokens overridable by component callers.
 const mergeClasses = extendTailwindMerge({
   extend: {
     theme: {
+      spacing: ["heading"],
+      container: ["section-title", "career-title"],
       text: [
         "display-mobile",
         "display",
