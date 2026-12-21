@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { About } from "@/components/home/about/about";
 import { Hero } from "@/components/home/hero/hero";
 
 export const metadata: Metadata = {
@@ -15,6 +16,7 @@ export default function HomePage(): React.JSX.Element {
       className="portfolio-focus scroll-mt-header-offset pt-header-offset [&_[id]]:scroll-mt-header-offset"
     >
       <Hero />
+      <About />
     </main>
   );
 }
