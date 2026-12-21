@@ -1,6 +1,5 @@
 import { MOTION_OK } from "@/lib/gsap";
-
-type Drag = { id: number; x: number; angle: number; width: number };
+import { bindRotation } from "@/components/home/shared/rotation";
 
 export function bindTerminal(
   button: HTMLButtonElement,
@@ -16,8 +15,6 @@ export function bindTerminal(
   let frame = 0;
   let fraction = -1;
   let distance = 1;
-  let start: Drag | null = null;
-  let dragged = false;
 
   function paint(time: number) {
     frame = 0;
@@ -48,50 +45,19 @@ export function bindTerminal(
     schedule();
   }
 
-  function release() {
-    if (start && button.hasPointerCapture(start.id)) button.releasePointerCapture(start.id);
-    start = null;
-  }
-
-  button.addEventListener(
-    "pointerdown",
-    (event) => {
-      if (!event.isPrimary || event.button !== 0 || start) return;
-      button.setPointerCapture(event.pointerId);
-      start = { id: event.pointerId, x: event.clientX, angle, width: button.clientWidth };
-      dragged = false;
+  bindRotation(button, {
+    signal,
+    radiansPerWidth: 5,
+    getAngle: () => angle,
+    onDrag(value) {
+      target = value;
+      schedule();
     },
-    { signal },
-  );
-
-  button.addEventListener(
-    "pointermove",
-    (event) => {
-      if (!start || start.id !== event.pointerId) return;
-      const dx = event.clientX - start.x;
-      if (Math.abs(dx) > 4) dragged = true;
-      if (dragged) {
-        target = start.angle + (dx * 5) / start.width;
-        schedule();
-      }
-    },
-    { signal },
-  );
-
-  function handleEnd(event: PointerEvent) {
-    if (event.pointerId === start?.id) release();
-  }
-  button.addEventListener("pointercancel", handleEnd, { signal });
-  button.addEventListener("lostpointercapture", handleEnd, { signal });
-  button.addEventListener(
-    "click",
-    (event) => {
-      if (dragged && event.detail !== 0) return;
+    onSpin() {
       target += motion.matches ? 2 * Math.PI : Math.PI;
       schedule();
     },
-    { signal },
-  );
+  });
   window.addEventListener("scroll", schedule, { passive: true, signal });
   window.addEventListener("resize", measure, { signal });
   motion.addEventListener("change", schedule, { signal });
@@ -103,7 +69,6 @@ export function bindTerminal(
   return () => {
     events.abort();
     observer.disconnect();
-    release();
     cancelAnimationFrame(frame);
   };
 }
