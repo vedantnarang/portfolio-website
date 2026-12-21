@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { About } from "@/components/home/about/about";
+import { Experience } from "@/components/home/experience/experience";
 import { Hero } from "@/components/home/hero/hero";
 
 export const metadata: Metadata = {
@@ -17,6 +18,7 @@ export default function HomePage(): React.JSX.Element {
     >
       <Hero />
       <About />
+      <Experience />
     </main>
   );
 }

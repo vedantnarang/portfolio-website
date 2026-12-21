@@ -1,5 +1,6 @@
 import { PortfolioWidth } from "@/components/home/shared/portfolio-width";
 import { SectionHeading } from "@/components/home/shared/section-heading";
+import { ContributionGraph } from "./contribution-graph";
 import { Facts } from "./facts";
 
 export function About(): React.JSX.Element {
@@ -39,6 +40,7 @@ export function About(): React.JSX.Element {
           </div>
           <Facts />
         </div>
+        <ContributionGraph />
       </PortfolioWidth>
     </section>
   );
