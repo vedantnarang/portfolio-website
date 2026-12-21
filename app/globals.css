@@ -4,6 +4,222 @@
    Boot script in layout.tsx applies system preference / saved choice. */
 @custom-variant dark (&:where(.dark, .dark *));
 
+/* Portfolio paints are also read by the canvas renderers. */
+@theme static {
+  --color-lime-50: #f7fceb;
+  --color-lime-100: #ecf9d3;
+  --color-lime-200: #d3f87c;
+  --color-lime-300: #deefbd;
+  --color-lime-400: #c2f34b;
+  --color-lime-500: #98c33b;
+  --color-lime-600: #70962d;
+  --color-lime-700: #496c21;
+  --color-lime-800: #3b581a;
+  --color-lime-900: #283e12;
+  --color-lime-950: #17260a;
+
+  --color-folio-50: #f8f7f2;
+  --color-folio-100: #f2f1eb;
+  --color-folio-200: #e8e7de;
+  --color-folio-300: #d3d2c7;
+  --color-folio-400: #a3a698;
+  --color-folio-500: #82857a;
+  --color-folio-600: #6b6d64;
+  --color-folio-700: #585b52;
+  --color-folio-800: #33382c;
+  --color-folio-900: #23271f;
+  --color-folio-950: #10110e;
+
+  --color-signal: var(--color-lime-400);
+  --color-field: var(--color-lime-300);
+  --color-sky: #dcebea;
+  --color-peach: #f6e2ca;
+  --color-pitch: #233423;
+  --color-shell: #e1ddca;
+  --color-rim: #ada997;
+  --color-key: #f6f3e4;
+  --color-socket: #393931;
+  --color-screen: #111812;
+  --color-study: #ffb787;
+  --color-wallet: #93d9ff;
+  --color-camera: #d7b6ff;
+  --color-visitor: #ffd370;
+}
+
+@theme {
+  --breakpoint-cta: 30rem;
+  --breakpoint-opening: 45.0625rem;
+  --breakpoint-stage: 47.5625rem;
+  --breakpoint-drive: 55rem;
+  --breakpoint-wide: 60.0625rem;
+
+  --container-portfolio: 80rem;
+  --container-biography: 62ch;
+  --container-intro: 48ch;
+  --spacing-gutter: clamp(20px, 4.5vw, 64px);
+  --spacing-section: clamp(80px, 10.5vw, 144px);
+  --spacing-heading: clamp(32px, 4vw, 54px);
+  --spacing-header: 4rem;
+  --spacing-hit: 2.75rem;
+  --spacing-safe-top: env(safe-area-inset-top, 0px);
+  --spacing-safe-bottom: env(safe-area-inset-bottom, 0px);
+  --spacing-header-offset: calc(var(--spacing-header) + var(--spacing-safe-top));
+  --radius-button: 0.5rem;
+  --radius-card: 0.875rem;
+  --ease-portfolio: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-portfolio-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+
+  /* Keep custom size names in sync with lib/utils.ts. */
+  --text-display-mobile: clamp(3.2rem, 14vw, 6rem);
+  --text-display-mobile--line-height: 0.96;
+  --text-display-mobile--font-weight: 700;
+  --text-display-mobile--letter-spacing: -0.04em;
+
+  --text-display: clamp(4.2rem, 8.7vw, 6rem);
+  --text-display--line-height: 0.96;
+  --text-display--font-weight: 700;
+  --text-display--letter-spacing: -0.04em;
+
+  --text-title-large: clamp(2rem, 4.7vw, 3.75rem);
+  --text-title-large--line-height: 1.02;
+  --text-title-large--font-weight: 650;
+  --text-title-large--letter-spacing: -0.03em;
+
+  --text-title-small: clamp(1.7rem, 3.2vw, 2.5rem);
+  --text-title-small--line-height: 1.02;
+  --text-title-small--font-weight: 650;
+  --text-title-small--letter-spacing: -0.03em;
+
+  --text-title-project: clamp(2.5rem, 5.1vw, 4.6rem);
+  --text-title-project--line-height: 1;
+  --text-title-project--font-weight: 660;
+  --text-title-project--letter-spacing: -0.04em;
+
+  --text-title-job: clamp(1.65rem, 3.6vw, 3rem);
+  --text-title-job--line-height: 1.07;
+  --text-title-job--font-weight: 700;
+  --text-title-job--letter-spacing: -0.04em;
+
+  --text-role: clamp(1.18rem, 1.75vw, 1.45rem);
+  --text-role--line-height: 1.25;
+  --text-role--font-weight: 600;
+  --text-role--letter-spacing: -0.025em;
+
+  --text-intro: clamp(1rem, 1.3vw, 1.125rem);
+  --text-intro--line-height: 1.58;
+  --text-intro--font-weight: 400;
+  --text-intro--letter-spacing: normal;
+
+  --text-body-large: 1.07rem;
+  --text-body-large--line-height: 1.65;
+  --text-body-large--font-weight: 400;
+  --text-body-large--letter-spacing: normal;
+
+  --text-nav: 0.95rem;
+  --text-nav--line-height: 1.5;
+  --text-nav--font-weight: 500;
+  --text-nav--letter-spacing: normal;
+
+  --text-caption: 0.875rem;
+  --text-caption--line-height: 1.5;
+  --text-caption--font-weight: 400;
+  --text-caption--letter-spacing: normal;
+}
+
+@custom-variant compact-disk {
+  @media (width <= 30.625rem), (55rem <= width <= 65.625rem) {
+    @slot;
+  }
+}
+
+@custom-variant compact-tv {
+  @media (width <= 28.75rem) {
+    @slot;
+  }
+}
+
+@custom-variant short-stage {
+  @media (width <= 47.5rem) and (height <= 31.875rem) {
+    @slot;
+  }
+}
+
+/* The moving backgrounds are independent of the local component surfaces. */
+[data-portfolio] {
+  --pf-paper: var(--color-folio-100);
+  --pf-night: var(--color-folio-950);
+}
+
+[data-portfolio],
+[data-portfolio] [data-surface="paper"] {
+  --pf-board: var(--color-folio-100);
+  --pf-raised: var(--color-folio-50);
+  --pf-raised-alt: #e5e4da;
+  --pf-rule: var(--color-folio-300);
+  --pf-rule-soft: #e1e0d6;
+  --pf-chalk: var(--color-folio-950);
+  --pf-tone: var(--color-folio-700);
+  /* Preserve body contrast across the moving paper tints. */
+  --pf-quiet: #64665d;
+  --pf-action: var(--color-lime-700);
+  --pf-action-hover: var(--color-lime-800);
+  --pf-on-action: var(--color-folio-100);
+}
+
+[data-portfolio] [data-surface="sand"] {
+  --pf-board: var(--color-folio-200);
+  --pf-raised: var(--color-folio-100);
+  --pf-raised-alt: #dad9ce;
+  --pf-rule: #c9c8bc;
+  --pf-rule-soft: #d8d7cc;
+  --pf-chalk: var(--color-folio-950);
+  --pf-tone: #53564d;
+  --pf-quiet: #606259;
+  --pf-action: #42621d;
+  --pf-action-hover: #354f17;
+  --pf-on-action: var(--color-folio-100);
+}
+
+[data-portfolio] [data-surface="ink"] {
+  --pf-board: var(--color-folio-950);
+  --pf-raised: #191c16;
+  --pf-raised-alt: var(--color-folio-900);
+  --pf-rule: var(--color-folio-800);
+  --pf-rule-soft: #22261d;
+  --pf-chalk: var(--color-folio-100);
+  --pf-tone: var(--color-folio-400);
+  /* The night background can lighten from ink to pitch. */
+  --pf-quiet: #9da092;
+  --pf-action: var(--color-lime-400);
+  --pf-action-hover: var(--color-lime-200);
+  --pf-on-action: var(--color-folio-950);
+}
+
+@theme inline {
+  --color-board: var(--pf-board);
+  --color-raised: var(--pf-raised);
+  --color-raised-alt: var(--pf-raised-alt);
+  --color-rule: var(--pf-rule);
+  --color-rule-soft: var(--pf-rule-soft);
+  --color-chalk: var(--pf-chalk);
+  --color-tone: var(--pf-tone);
+  --color-quiet: var(--pf-quiet);
+  --color-action: var(--pf-action);
+  --color-action-hover: var(--pf-action-hover);
+  --color-on-action: var(--pf-on-action);
+  --color-paper: var(--pf-paper);
+  --color-night: var(--pf-night);
+  --color-primary: var(--pf-chalk);
+  --color-on-primary: var(--pf-board);
+}
+
+@utility portfolio-focus {
+  &:focus-visible {
+    outline: 2px solid var(--pf-action);
+    outline-offset: 3px;
+  }
+}
+
 /* ============================================================
    Design tokens — source: design.md §1 (GitHub Primer values)
    Light mode is :root default; .dark overrides below.
