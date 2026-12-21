@@ -1,36 +1,24 @@
-import { PageShell } from "@/components/page-shell";
-import { Prose } from "@/components/prose";
-import { FileTree } from "@/components/home/file-tree";
-import { SidebarAbout } from "@/components/home/sidebar-about";
-import { RevealProvider } from "@/components/motion/reveal-provider";
-import { getReadme } from "@/lib/content";
+import type { Metadata } from "next";
+import { PortfolioWidth } from "@/components/home/shared/portfolio-width";
 
-/* Spec §2 — three stacked zones like a real repo page:
-   file tree (nav + ToC), rendered README, About sidebar. */
-export default async function HomePage() {
-  const { content } = await getReadme();
-  const Readme = content.Component;
+export const metadata: Metadata = {
+  title: { absolute: "Vedant Narang, backend-focused full-stack developer" },
+  description:
+    "Portfolio of Vedant Narang, a backend-focused full-stack developer based in Gurugram, India.",
+};
 
+export default function HomePage(): React.JSX.Element {
   return (
-    <PageShell>
-      <RevealProvider
-        selector="#about [data-prose] > *, aside > *"
-        className="grid grid-cols-1 gap-8 py-6 lg:grid-cols-[minmax(0,1fr)_296px]"
-      >
-        <main className="min-w-0 space-y-6">
-          <FileTree />
-          <article
-            id="about"
-            aria-label="README"
-            className="rounded-md border border-line p-4 sm:p-6"
-          >
-            <Prose>
-              <Readme />
-            </Prose>
-          </article>
-        </main>
-        <SidebarAbout />
-      </RevealProvider>
-    </PageShell>
+    <main
+      id="home"
+      tabIndex={-1}
+      className="portfolio-focus scroll-mt-header-offset pt-header-offset [&_[id]]:scroll-mt-header-offset"
+    >
+      <section id="top">
+        <PortfolioWidth className="py-section">
+          <h1 className="text-display-mobile opening:text-display">Vedant Narang</h1>
+        </PortfolioWidth>
+      </section>
+    </main>
   );
 }
