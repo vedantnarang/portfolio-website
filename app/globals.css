@@ -57,6 +57,14 @@
 
   --container-portfolio: 80rem;
   --container-biography: 62ch;
+  --container-section-title: 17ch;
+  --spacing-about-gap: clamp(32px, 6vw, 96px);
+  --spacing-paragraph: 1.1em;
+  --spacing-sample: 1.3em;
+  --spacing-fact-label: 7.5em;
+  --spacing-last-section: calc(100svh - var(--spacing-header-offset));
+  --text-fact: 0.97rem;
+  --text-tag: 0.72rem;
   --container-intro: 48ch;
   --container-terminal: 520px;
   --spacing-terminal-mobile: min(89%, 285px);
