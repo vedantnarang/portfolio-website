@@ -58,6 +58,22 @@
   --container-portfolio: 80rem;
   --container-biography: 62ch;
   --container-intro: 48ch;
+  --container-terminal: 520px;
+  --spacing-terminal-mobile: min(89%, 285px);
+  --spacing-opening: clamp(30px, 5vh, 80px);
+  --spacing-hero: min(760px, calc(100svh - var(--spacing-header-offset) - 86px));
+  --spacing-opening-gap: 2%;
+  --spacing-period: 0.14em;
+  --spacing-period-gap: 0.06em;
+  --text-hint: 0.8rem;
+  --animate-terminal-boot: terminal-boot 750ms var(--ease-portfolio);
+
+  @keyframes terminal-boot {
+    from {
+      transform: translate(6%, 3%) rotate(14deg);
+      opacity: 0.25;
+    }
+  }
   --spacing-gutter: clamp(20px, 4.5vw, 64px);
   --spacing-section: clamp(80px, 10.5vw, 144px);
   --spacing-heading: clamp(32px, 4vw, 54px);
