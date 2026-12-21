@@ -8,7 +8,7 @@ import { useHomeScroll } from "./use-home-scroll";
 // Enable each entry when its section ships in phases 04, 06, 07, 08 and 12.
 const LINKS = [
   { id: "about", label: "About", ready: true },
-  { id: "experience", label: "Experience", ready: false },
+  { id: "experience", label: "Experience", ready: true },
   { id: "projects", label: "Projects", ready: false },
   { id: "skills", label: "Skills", ready: false },
   { id: "contact", label: "Contact", ready: false },
