@@ -3,9 +3,9 @@ export const CURRENT_ROLE = {
   company: "Square Yards",
 } as const;
 
-// Keep the prototype wording until the graduation status is confirmed.
 export const GRADUATION = {
-  label: "Graduating",
+  label: "Graduated",
+  month: "2026-10",
   date: "October 2026",
   university: "Manipal University Jaipur",
 } as const;
