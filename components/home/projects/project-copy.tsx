@@ -1,6 +1,12 @@
 import type { Project } from "@/data/projects";
+import Link from "next/link";
 import { action } from "@/components/home/shared/action";
 import { cn } from "@/lib/utils";
+
+const PRIMARY = cn(
+  action(),
+  "border-phosphor bg-phosphor text-carbon hover:border-mist hover:bg-mist hover:opacity-100 compact-tv:w-full",
+);
 
 export function ProjectCopy({ project }: { project: Project }): React.JSX.Element {
   return (
@@ -15,27 +21,35 @@ export function ProjectCopy({ project }: { project: Project }): React.JSX.Elemen
       <p className="mt-3 max-w-project-copy text-sm leading-[1.55] text-tone">
         {project.stack.join(" · ")}
       </p>
-      <a
-        target="_blank"
-        rel="noopener"
-        href={project.link.href}
-        className={cn(
-          action(),
-          "mt-5 border-phosphor bg-phosphor text-carbon hover:border-mist hover:bg-mist hover:opacity-100 compact-tv:w-full",
+      <div className="mt-5 flex flex-wrap gap-2 [--pf-action:var(--disk)]">
+        {project.caseStudy && (
+          <Link href={project.caseStudy} prefetch={false} className={PRIMARY}>
+            Read case study
+          </Link>
         )}
-      >
-        {project.link.label}
-        <svg
-          aria-hidden="true"
-          width="16"
-          height="16"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="1.6"
+        <a
+          target="_blank"
+          rel="noopener"
+          href={project.link.href}
+          className={
+            project.caseStudy
+              ? action({ intent: "outline", className: "compact-tv:w-full" })
+              : PRIMARY
+          }
         >
-          <path d="M2 14 14 2M3 2h11v11" />
-        </svg>
-      </a>
+          {project.link.label}
+          <svg
+            aria-hidden="true"
+            width="16"
+            height="16"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.6"
+          >
+            <path d="M2 14 14 2M3 2h11v11" />
+          </svg>
+        </a>
+      </div>
     </div>
   );
 }

@@ -1,4 +1,5 @@
 import { useLayoutEffect, useRef, useState } from "react";
+import { useRouter } from "next/navigation";
 import type { Project } from "@/data/projects";
 import { site } from "@/data/site";
 import { parseCommand } from "./commands";
@@ -20,6 +21,7 @@ export function ProjectTerminal({
   const [lines, setLines] = useState([
     { id: 0, text: "Type help for commands or read for the project link." },
   ]);
+  const router = useRouter();
   const nextId = useRef(1);
   const log = useRef<HTMLDivElement>(null);
   const input = useRef<HTMLInputElement>(null);
@@ -36,6 +38,10 @@ export function ProjectTerminal({
     }
     const output = [`❯ ${raw}`];
     switch (intent.kind) {
+      case "read":
+        output.push(`✓ Opening the ${active.name} case study.`);
+        router.push(intent.href);
+        break;
       case "print":
         output.push(...intent.lines);
         break;

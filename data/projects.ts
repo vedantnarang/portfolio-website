@@ -4,6 +4,7 @@ import { site } from "./site";
 export const PROJECT_STORIES = [
   {
     slug: "flickstat",
+    caseStudy: "/pull/4/conversation",
     diskLabel: "Flickstat",
     shortLabel: "Stats",
     name: "Flickstat",
@@ -50,6 +51,7 @@ export const PROJECT_STORIES = [
   },
   {
     slug: "ai-study-buddy",
+    caseStudy: "/pull/3/conversation",
     diskLabel: "AI Study Buddy",
     shortLabel: "Study",
     name: "AI Study Buddy",
@@ -89,6 +91,7 @@ export const PROJECT_STORIES = [
   },
   {
     slug: "shared-wallet",
+    caseStudy: "/pull/2/conversation",
     diskLabel: "Shared Wallet",
     shortLabel: "Split",
     name: "Shared Wallet",
@@ -200,6 +203,7 @@ export const PROJECTS = PROJECT_STORIES.map((story) => ({
   shortLabel: story.shortLabel,
   summary: story.summary,
   stack: story.stack,
+  caseStudy: "caseStudy" in story ? story.caseStudy : null,
   link:
     "live" in story
       ? { href: story.live, label: "Visit live site" }
