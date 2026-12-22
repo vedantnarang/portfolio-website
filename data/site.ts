@@ -10,6 +10,8 @@ export const site = {
   githubProfileUrl: "https://github.com/vedantnarang",
   flickstatUrl: "https://flickstat.com",
   linkedinUrl: "https://www.linkedin.com/in/vedant-narang",
+  instagramUrl: "https://www.instagram.com/vedant__narang/",
+  youtubeUrl: "https://www.youtube.com/@vedantnarang",
   email: "vedant.narang36@gmail.com",
   location: "Gurugram / Delhi NCR",
 } as const;

@@ -1,8 +1,14 @@
 import Image from "next/image";
 import { useState } from "react";
+import { SAVED_VIDEOS } from "@/data/videos";
 
 function Preview({ id }: { id: string }) {
   const [status, setStatus] = useState<"loading" | "ready" | "error">("loading");
+  const hasLocalThumbnail = SAVED_VIDEOS.some(([videoId]) => videoId === id);
+  const src = hasLocalThumbnail
+    ? `/youtube/${id}.webp`
+    : `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
+
   return (
     <>
       {status === "loading" && "Loading preview…"}
@@ -10,7 +16,9 @@ function Preview({ id }: { id: string }) {
         "Preview unavailable"
       ) : (
         <Image
-          src={`https://i.ytimg.com/vi/${id}/hqdefault.jpg`}
+          src={src}
+          // Preserve the measured quality of the precompressed WebPs.
+          unoptimized={hasLocalThumbnail}
           alt=""
           fill
           sizes="(max-width: 760px) min(56vw, 352px), min(29vw, 352px)"
