@@ -2,6 +2,9 @@ import type { NextConfig } from "next";
 import createMDX from "@next/mdx";
 
 const nextConfig: NextConfig = {
+  images: {
+    remotePatterns: [new URL("https://i.ytimg.com/vi/*/hqdefault.jpg")],
+  },
   /* Content lives as .mdx under /content (loaded via fs + dynamic imports),
      so MDX never becomes a route itself — pageExtensions is still required
      for @next/mdx compilation. */
