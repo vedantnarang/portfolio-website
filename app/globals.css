@@ -194,6 +194,7 @@
   --spacing-opening-gap: 2%;
   --spacing-period: 0.14em;
   --spacing-period-gap: 0.06em;
+  --spacing-period-arrow: 0.8em;
   --text-hint: 0.8rem;
   --animate-terminal-boot: terminal-boot 750ms var(--ease-portfolio);
 
@@ -210,6 +211,10 @@
   --spacing-nav-gap: clamp(14px, 2.2vw, 30px);
   --spacing-menu: calc(100dvh - var(--spacing-header-offset) - var(--spacing-safe-bottom) - 1px);
   --text-brand: 1.05rem;
+  --text-signature: min(12vw, 6rem);
+  --text-signature--line-height: 1.15;
+  --text-signature--letter-spacing: -0.04em;
+  --text-signature--font-weight: 700;
   --spacing-hit: 2.75rem;
   --spacing-safe-top: env(safe-area-inset-top, 0px);
   --spacing-safe-bottom: env(safe-area-inset-bottom, 0px);
