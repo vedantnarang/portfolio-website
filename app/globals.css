@@ -46,6 +46,7 @@
   --color-wallet: #93d9ff;
   --color-camera: #d7b6ff;
   --color-visitor: #ffd370;
+  --color-steel: var(--color-folio-700);
   --color-portrait-ink: #1d2024;
   --color-portrait-hair: #17151b;
   --color-portrait-shine: #302d34;
@@ -70,6 +71,54 @@
   --breakpoint-wide: 60.0625rem;
 
   --container-portfolio: 80rem;
+  --container-drive: 620px;
+  --container-disks: 530px;
+  --container-disks-wide: 520px;
+  --container-monitor: 640px;
+  --container-circuit: 350px;
+  --container-demo: 35ch;
+  --container-instruction: 40ch;
+  --container-project-copy: 46ch;
+  --spacing-projects: clamp(46px, 8svh, 112px);
+  --spacing-drive-gap: 6%;
+  --spacing-disk-gap: clamp(6px, 1vw, 14px);
+  --spacing-disk-top: clamp(24px, 4vw, 40px);
+  --spacing-shell: clamp(12px, 2.3vw, 32px);
+  --spacing-glass: clamp(12px, 1.6vw, 24px);
+  --spacing-tv: clamp(355px, 33vw, 445px);
+  --spacing-compact-screen: 368px;
+  --spacing-copy-height: 305px;
+  --spacing-copy-height-wide: 336px;
+  --spacing-art-height: clamp(90px, 9vw, 128px);
+  --spacing-slot: 220px;
+  --radius-shell: 22px;
+  --radius-bezel: 5% / 7%;
+  --radius-glass: 5% / 6%;
+  --shadow-shell: 0 24px 32px rgb(0 0 0 / 26%);
+  --shadow-floppy: inset 0 -5px color-mix(in srgb, var(--color-carbon) 25%, transparent),
+    inset 0 2px color-mix(in srgb, var(--color-mist) 60%, transparent);
+  --text-disk: clamp(.65rem, 13.5cqw, 1.16rem);
+  --text-disk-short: .82rem;
+  --text-console: clamp(.8rem, 1.14vw, .94rem);
+  --text-demo: clamp(1.2rem, 2vw, 1.7rem);
+  --text-project-name: clamp(2rem, 3.1vw, 2.75rem);
+  --animate-sample: sample-in 260ms ease-out;
+  --animate-pass: pass-in 520ms steps(10);
+  --animate-coin: coin-in 570ms ease-out;
+  --animate-pixel: pixel-in 240ms backwards;
+  @keyframes sample-in {
+    from { opacity: .35; transform: translateY(6px); }
+  }
+  @keyframes pass-in {
+    from { opacity: 0; transform: translateY(-22%) scaleY(.1); }
+  }
+  @keyframes coin-in {
+    from { opacity: 0; transform: translateX(-28%); }
+    40% { opacity: 1; }
+  }
+  @keyframes pixel-in {
+    from { opacity: .18; }
+  }
   --container-biography: 62ch;
   --container-section-title: 17ch;
   --container-career-title: 24ch;
@@ -257,6 +306,11 @@
 }
 
 @theme inline {
+  --color-phosphor: var(--disk);
+  --color-drive: color-mix(in srgb, var(--disk) 4%, var(--pf-night));
+  --background-image-glass: radial-gradient(ellipse at center, color-mix(in srgb, var(--disk) 9%, var(--color-screen)), var(--color-screen));
+  --background-image-shutter: linear-gradient(110deg, var(--color-rim), var(--color-key) 38%, var(--color-rim) 89%);
+  --background-image-scanlines: repeating-linear-gradient(transparent 0 3px, rgb(0 0 0 / 14%) 3px 4px);
   --color-board: var(--pf-board);
   --color-raised: var(--pf-raised);
   --color-raised-alt: var(--pf-raised-alt);
