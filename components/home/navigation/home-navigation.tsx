@@ -9,7 +9,7 @@ import { useHomeScroll } from "./use-home-scroll";
 const LINKS = [
   { id: "about", label: "About", ready: true },
   { id: "experience", label: "Experience", ready: true },
-  { id: "projects", label: "Projects", ready: false },
+  { id: "projects", label: "Projects", ready: true },
   { id: "skills", label: "Skills", ready: false },
   { id: "contact", label: "Contact", ready: false },
 ].filter((link) => link.ready);

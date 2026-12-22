@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { About } from "@/components/home/about/about";
 import { Experience } from "@/components/home/experience/experience";
 import { Hero } from "@/components/home/hero/hero";
+import { Projects } from "@/components/home/projects/projects";
 
 export const metadata: Metadata = {
   title: { absolute: "Vedant Narang, backend-focused full-stack developer" },
@@ -19,6 +20,7 @@ export default function HomePage(): React.JSX.Element {
       <Hero />
       <About />
       <Experience />
+      <Projects />
     </main>
   );
 }
