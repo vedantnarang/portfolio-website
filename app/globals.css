@@ -94,6 +94,12 @@
   --container-camera: 580px;
   --container-channel: 43ch;
   --spacing-channel-gap: clamp(38px, 6vw, 90px);
+  --spacing-contact-gap: clamp(40px, 7vw, 112px);
+  --spacing-editor: clamp(18px, 2.4vw, 26px);
+  --spacing-message: 9.375rem;
+  --spacing-log-row: 3.375rem;
+  --color-inbox: var(--color-camera);
+  --radius-field: 0.625rem;
   --text-channel: clamp(1.05rem, 1.5vw, 1.24rem);
   --text-channel--line-height: 1.6;
   --drop-shadow-camera: 0 14px 10px color-mix(in srgb, var(--color-carbon) 16%, transparent);
