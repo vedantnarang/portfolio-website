@@ -68,12 +68,12 @@ export async function sendIssueEmail(
       }),
     });
     if (!res.ok) {
-      console.error("Resend delivery failed:", res.status, await res.text());
+      console.error("Resend delivery failed:", res.status);
       return { ok: false };
     }
     return { ok: true };
-  } catch (error) {
-    console.error("Resend delivery error:", error);
+  } catch {
+    console.error("Resend delivery request failed.");
     return { ok: false };
   }
 }
