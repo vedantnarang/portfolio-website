@@ -142,6 +142,11 @@
   --text-skill: 1.08rem;
   --text-skill--line-height: 1.6;
   --text-helix-key: 0.9rem;
+  --spacing-credentials-gap: clamp(40px, 6vw, 96px);
+  --spacing-education-inset: clamp(20px, 2.4vw, 28px);
+  --text-institution: 1.3rem;
+  --text-institution--font-weight: 600;
+  --text-institution--letter-spacing: -0.02em;
   --spacing-graph-inset: clamp(18px, 2.6vw, 30px);
   --spacing-graph-offset: clamp(40px, 6vw, 72px);
   --spacing-calendar: 700px;
