@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { About } from "@/components/home/about/about";
+import { CredentialsBand } from "@/components/home/credentials/credentials-band";
 import { Experience } from "@/components/home/experience/experience";
 import { Hero } from "@/components/home/hero/hero";
 import { Projects } from "@/components/home/projects/projects";
@@ -23,6 +24,7 @@ export default function HomePage(): React.JSX.Element {
       <Experience />
       <Projects />
       <Skills />
+      <CredentialsBand />
     </main>
   );
 }

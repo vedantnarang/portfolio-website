@@ -4,8 +4,8 @@ import { observeReveals } from "@/components/home/shared/observe-reveals";
 
 const PAPER = new Map([
   ["top", "mist"], ["about", "field"], ["experience", "peach"],
-  ["projects", "peach"], ["skills", "sky"], ["certifications", "mist"],
-  ["education", "mist"], ["youtube", "mist"], ["contact", "mist"], ["footer", "mist"],
+  ["projects", "peach"], ["skills", "sky"], ["credentials", "mist"],
+  ["youtube", "mist"], ["contact", "mist"], ["footer", "mist"],
 ]);
 const INK = new Set(["projects", "contact", "footer"]);
 
