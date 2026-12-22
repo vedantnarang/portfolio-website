@@ -1,3 +1,4 @@
+import { HomeFooter } from "@/components/home/home-footer";
 import { HomeHeader } from "@/components/home/navigation/home-header";
 import { action } from "@/components/home/shared/action";
 
@@ -12,6 +13,7 @@ export default function HomeLayout({ children }: LayoutProps<"/">): React.JSX.El
       </a>
       <HomeHeader />
       {children}
+      <HomeFooter />
     </div>
   );
 }
