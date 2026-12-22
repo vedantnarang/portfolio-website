@@ -28,6 +28,7 @@
     "remark-frontmatter": "^5.0.0",
     "shiki": "^4.4.3",
     "tailwind-merge": "3.7.3",
+    "three": "^0.188.0",
     "zod": "4.5.4"
   },
   "devDependencies": {
