@@ -76,8 +76,8 @@ export function Portrait({ active }: { active: number }): React.JSX.Element {
         <span className="text-hint text-tone short-stage:hidden">Drag or tap to spin</span>
       </button>
       {status === "unavailable" && (
-        <p className="absolute inset-0 grid place-items-center text-center text-caption text-tone">
-          Portrait unavailable
+        <p role="status" className="absolute inset-0 grid place-items-center text-center text-caption text-tone">
+          Portrait unavailable. Refresh to retry.
         </p>
       )}
     </div>

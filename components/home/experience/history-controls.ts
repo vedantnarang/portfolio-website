@@ -14,6 +14,7 @@ export function bindHistory(
   const steps = Array.from(history.querySelectorAll("li"));
   const motion = matchMedia(MOTION_OK);
   let active = -1;
+  let destination: number | null = null;
   let frame = 0;
 
   function readingPosition() {
@@ -37,6 +38,7 @@ export function bindHistory(
     const progress = Math.max(0, Math.min(1, (line - rect.top) / rect.height));
     const transform = `scaleY(${progress})`;
     if (rail.style.transform !== transform) rail.style.transform = transform;
+    if (next === destination) destination = null;
     if (next === active) return;
     active = next;
     steps.forEach((step, index) => {
@@ -51,12 +53,27 @@ export function bindHistory(
   }
 
   function go(direction: -1 | 1) {
-    const article = steps[active + direction]?.querySelector("article");
+    if (!steps[active + direction]) return;
+    // Count quick presses during smooth scrolling without advancing the live label early.
+    const index = (destination ?? active) + direction;
+    const article = steps[index]?.querySelector("article");
     if (!article) return;
     const { line, inset } = readingPosition();
     const rect = article.getBoundingClientRect();
     const landing = Math.max(inset, line - rect.height / 2);
+    destination = index;
     window.scrollBy({ top: rect.top - landing, behavior: motion.matches ? "smooth" : "instant" });
+  }
+
+  function clearDestination() {
+    destination = null;
+  }
+
+  function handleFocus(event: FocusEvent) {
+    if (!(event.target instanceof HTMLElement)) return;
+    const offset = event.target.getBoundingClientRect().top - readingPosition().inset;
+    // Native Tab scrolling can center a link behind the stacked portrait.
+    if (offset < 0) window.scrollBy({ top: offset, behavior: "instant" });
   }
 
   const resize = new ResizeObserver(schedule);
@@ -64,6 +81,10 @@ export function bindHistory(
   resize.observe(history);
   resize.observe(document.body);
   const events = new AbortController();
+  history.addEventListener("focusin", handleFocus, { signal: events.signal });
+  for (const type of ["scrollend", "wheel", "touchmove", "resize"]) {
+    window.addEventListener(type, clearDestination, { passive: true, signal: events.signal });
+  }
   for (const type of ["scroll", "resize", "pageshow", "hashchange"]) {
     window.addEventListener(type, schedule, { passive: true, signal: events.signal });
   }
