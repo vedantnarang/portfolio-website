@@ -4,6 +4,7 @@ export function FlickstatStrip(): React.JSX.Element {
   return (
     <Link
       href="/pull/4/conversation"
+      prefetch={false}
       className="portfolio-focus group flex flex-col items-start justify-between gap-2 border-y border-chalk/25 py-5.5 text-tone opening:flex-row opening:items-center opening:gap-5"
     >
       <span className="[&_strong]:font-[650] [&_strong]:text-chalk">

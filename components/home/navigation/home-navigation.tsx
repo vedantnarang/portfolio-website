@@ -2,7 +2,6 @@
 
 import { useEffect, useRef, useState } from "react";
 import { action } from "@/components/home/shared/action";
-import { cn } from "@/lib/utils";
 import { useHomeScroll } from "./use-home-scroll";
 
 const LINKS = [
@@ -70,11 +69,8 @@ export function HomeNavigation({ resume }: { resume?: string }): React.JSX.Eleme
         ref={panel}
         id="home-nav"
         aria-label="Main"
-        className={cn(
-          "absolute inset-x-0 top-full max-h-menu flex-col overflow-y-auto border-b border-rule bg-board px-gutter pt-2 pb-4",
-          "wide:static wide:flex wide:max-h-none wide:flex-row wide:items-center wide:gap-nav-gap wide:overflow-visible wide:border-0 wide:bg-transparent wide:p-0",
-          isOpen ? "flex" : "hidden [@media(scripting:none)]:flex",
-        )}
+        data-open={isOpen}
+        className="absolute inset-x-0 top-full hidden max-h-menu flex-col overflow-y-auto border-b border-rule bg-board px-gutter pt-2 pb-4 data-[open=true]:flex [@media(scripting:none)]:flex wide:static wide:flex wide:max-h-none wide:flex-row wide:items-center wide:gap-nav-gap wide:overflow-visible wide:border-0 wide:bg-transparent wide:p-0"
       >
         {LINKS.map(({ id, label }) => (
           <a
@@ -82,7 +78,7 @@ export function HomeNavigation({ resume }: { resume?: string }): React.JSX.Eleme
             href={`#${id}`}
             aria-current={current === id ? "location" : undefined}
             onClick={() => setIsOpen(false)}
-            className="portfolio-focus relative flex min-h-hit items-center border-b border-rule-soft py-3 text-brand font-medium text-tone hover:text-chalk aria-[current=location]:text-chalk wide:border-0 wide:py-0 wide:text-nav wide:aria-[current=location]:after:absolute wide:aria-[current=location]:after:bottom-0 wide:aria-[current=location]:after:left-1/2 wide:aria-[current=location]:after:size-1 wide:aria-[current=location]:after:-translate-x-1/2 wide:aria-[current=location]:after:rounded-full wide:aria-[current=location]:after:bg-action"
+            className="portfolio-focus relative flex min-h-hit items-center border-b border-rule-soft py-3 text-brand font-medium text-tone hover:text-chalk aria-[current=location]:text-chalk wide:min-w-hit wide:justify-center wide:border-0 wide:py-0 wide:text-nav wide:aria-[current=location]:after:absolute wide:aria-[current=location]:after:bottom-0 wide:aria-[current=location]:after:left-1/2 wide:aria-[current=location]:after:size-1 wide:aria-[current=location]:after:-translate-x-1/2 wide:aria-[current=location]:after:rounded-full wide:aria-[current=location]:after:bg-action"
           >
             {label}
           </a>

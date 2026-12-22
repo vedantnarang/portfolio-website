@@ -1,6 +1,6 @@
 import { PortfolioWidth } from "@/components/home/shared/portfolio-width";
 import { SectionHeading } from "@/components/home/shared/section-heading";
-import { ContactEditor } from "./contact-editor";
+import { DeferredEditor } from "./deferred-editor";
 import { ReachLinks } from "./reach-links";
 
 export function Contact(): React.JSX.Element {
@@ -13,9 +13,9 @@ export function Contact(): React.JSX.Element {
     >
       <PortfolioWidth>
         <SectionHeading id="contact-title" lead="Get" muted="in touch" />
-        <ContactEditor>
+        <DeferredEditor>
           <ReachLinks />
-        </ContactEditor>
+        </DeferredEditor>
       </PortfolioWidth>
     </section>
   );
