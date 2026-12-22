@@ -135,6 +135,13 @@
   --text-history: clamp(1rem, 1.4vw, 1.15rem);
   --leading-history: 1.58;
   --spacing-about-gap: clamp(32px, 6vw, 96px);
+  --container-helix: 420px;
+  --spacing-helix-height: 500px;
+  --spacing-helix-height-large: 560px;
+  --spacing-skill-label: 10em;
+  --text-skill: 1.08rem;
+  --text-skill--line-height: 1.6;
+  --text-helix-key: 0.9rem;
   --spacing-graph-inset: clamp(18px, 2.6vw, 30px);
   --spacing-graph-offset: clamp(40px, 6vw, 72px);
   --spacing-calendar: 700px;
