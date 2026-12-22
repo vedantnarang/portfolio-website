@@ -276,6 +276,18 @@
   --text-caption--letter-spacing: normal;
 }
 
+/* Only one profile can occupy the footer signature. Keyboard focus wins. */
+@custom-variant profile-active {
+  &:focus-visible, &:active {
+    @slot;
+  }
+  @media (hover: hover) {
+    &:hover:not(:where(nav:has(:focus-visible) a)) {
+      @slot;
+    }
+  }
+}
+
 @custom-variant compact-disk {
   @media (width <= 30.625rem), (55rem <= width <= 65.625rem) {
     @slot;
