@@ -25,7 +25,6 @@ export function Hero(): React.JSX.Element {
               I build web applications with Next.js and the MERN stack. Most of my work happens behind
               the interface, from REST APIs and data pipelines to authentication.
             </p>
-            {/* Destination sections arrive in phases 07 and 12. */}
             <div className="flex flex-wrap items-center gap-1.5 opening:gap-2.5">
               <a href="#projects" className={cn(action(), CTA, "group")}>
                 See projects

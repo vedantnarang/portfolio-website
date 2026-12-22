@@ -5,14 +5,13 @@ import { action } from "@/components/home/shared/action";
 import { cn } from "@/lib/utils";
 import { useHomeScroll } from "./use-home-scroll";
 
-// Enable each entry when its section ships in phases 04, 06, 07, 08 and 12.
 const LINKS = [
-  { id: "about", label: "About", ready: true },
-  { id: "experience", label: "Experience", ready: true },
-  { id: "projects", label: "Projects", ready: true },
-  { id: "skills", label: "Skills", ready: true },
-  { id: "contact", label: "Contact", ready: false },
-].filter((link) => link.ready);
+  { id: "about", label: "About" },
+  { id: "experience", label: "Experience" },
+  { id: "projects", label: "Projects" },
+  { id: "skills", label: "Skills" },
+  { id: "contact", label: "Contact" },
+];
 
 export function HomeNavigation({ resume }: { resume?: string }): React.JSX.Element {
   const [isOpen, setIsOpen] = useState(false);
