@@ -3,14 +3,14 @@ import type { Project } from "@/data/projects";
 type Intent =
   | { kind: "empty" | "clear" | "contact" }
   | { kind: "load"; project: Project }
-  | { kind: "read"; href: NonNullable<Project["caseStudy"]> }
+  | { kind: "read"; href: Project["caseStudy"] }
   | { kind: "print"; lines: string[] };
 
 const HELP = [
   "ls          list the projects",
   "open <name> open a project, for example: open flickstat",
   "next        open the next project",
-  "read        open the case study or show the project link",
+  "read        open the case study",
   "whoami      a line about me",
   "contact     get in touch",
   "cls       clear this log",
@@ -47,8 +47,7 @@ export function parseCommand(raw: string, projects: readonly Project[], active: 
     }
     case "cat":
     case "read":
-      if (active.caseStudy) return { kind: "read", href: active.caseStudy };
-      return print("No case study is available yet.", active.link.href);
+      return { kind: "read", href: active.caseStudy };
     case "whoami":
       return print(
         "Vedant Narang, backend-focused full-stack developer, Gurugram. Open to remote.",

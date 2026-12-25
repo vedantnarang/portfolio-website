@@ -23,8 +23,8 @@ export function observeReveals(root: HTMLElement, motion: MediaQueryList): () =>
       });
     }
   });
-  root.querySelectorAll("#home h2, #home [data-reveal-group]").forEach((element) => {
-    if (isBelowFold(element)) observer.observe(element);
+  root.querySelectorAll("#home h2, #home [data-reveal-group], #home [data-study-intro]").forEach((element) => {
+    if (element.hasAttribute("data-study-intro") || isBelowFold(element)) observer.observe(element);
   });
 
   function cancel() {
