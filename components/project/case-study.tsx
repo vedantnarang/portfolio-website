@@ -4,6 +4,7 @@ import { action } from "@/components/home/shared/action";
 import type { ProjectStory } from "@/data/projects";
 import { ProjectCover } from "./project-cover";
 import { OtherProjects } from "./other-projects";
+import { ToolList } from "./tool-list";
 
 function StudySection({ title, children }: { title: string; children: React.ReactNode }) {
   return (
@@ -64,13 +65,7 @@ export function CaseStudy({ project }: { project: ProjectStory }): React.JSX.Ele
             <p className="max-w-[62ch] text-[1.07rem] leading-[1.65]">{project.problem}</p>
           </StudySection>
           <StudySection title="Tools I used">
-            <ul className="border-t border-rule">
-              {project.roles.map(([name, purpose]) => (
-                <li key={name} className="grid gap-0.5 border-b border-rule py-3 opening:grid-cols-[10em_1fr] opening:gap-4">
-                  <b>{name}</b><span className="text-tone">{purpose}</span>
-                </li>
-              ))}
-            </ul>
+            <ToolList roles={project.roles} />
           </StudySection>
           <StudySection title="How I tackled the hard parts">
             <ul className="border-t border-rule">
