@@ -19,7 +19,7 @@ export function ProjectTerminal({
   visible: boolean;
 }): React.JSX.Element {
   const [lines, setLines] = useState([
-    { id: 0, text: "Type help for commands or read for the project link." },
+    { id: 0, text: "Type help for commands or read for the case study." },
   ]);
   const router = useRouter();
   const nextId = useRef(1);
