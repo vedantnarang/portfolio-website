@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { usePathname } from "next/navigation";
 import { action } from "@/components/home/shared/action";
 import { useHomeScroll } from "./use-home-scroll";
 
@@ -17,6 +18,7 @@ export function HomeNavigation({ resume }: { resume?: string }): React.JSX.Eleme
   const toggle = useRef<HTMLButtonElement>(null);
   const panel = useRef<HTMLElement>(null);
   const current = useHomeScroll(panel);
+  const isHome = usePathname() === "/";
 
   useEffect(() => {
     if (!isOpen) return;
@@ -75,7 +77,7 @@ export function HomeNavigation({ resume }: { resume?: string }): React.JSX.Eleme
         {LINKS.map(({ id, label }) => (
           <a
             key={id}
-            href={`#${id}`}
+            href={isHome ? `#${id}` : `/#${id}`}
             aria-current={current === id ? "location" : undefined}
             onClick={() => setIsOpen(false)}
             className="portfolio-focus relative flex min-h-hit items-center border-b border-rule-soft py-3 text-brand font-medium text-tone hover:text-chalk aria-[current=location]:text-chalk wide:min-w-hit wide:justify-center wide:border-0 wide:py-0 wide:text-nav wide:aria-[current=location]:after:absolute wide:aria-[current=location]:after:bottom-0 wide:aria-[current=location]:after:left-1/2 wide:aria-[current=location]:after:size-1 wide:aria-[current=location]:after:-translate-x-1/2 wide:aria-[current=location]:after:rounded-full wide:aria-[current=location]:after:bg-action"
