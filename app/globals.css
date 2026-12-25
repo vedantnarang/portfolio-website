@@ -169,12 +169,17 @@
   --text-history: clamp(1rem, 1.4vw, 1.15rem);
   --leading-history: 1.58;
   --spacing-about-gap: clamp(32px, 6vw, 96px);
-  --container-helix: 420px;
-  --spacing-helix-height: 500px;
-  --spacing-helix-height-large: 560px;
-  --spacing-skill-label: 10em;
-  --text-skill: 1.08rem;
-  --text-skill--line-height: 1.6;
+  --color-folder-back: #378ac7;
+  --color-folder-face: #68bbf1;
+  --color-folder-edge: #bceaff;
+  --color-folder-ink: #103c5b;
+  --color-folder-rose: #ffb4b6;
+  --container-files: 64rem;
+  --container-folder: 31rem;
+  --shadow-folder: inset 0 2px 2px var(--color-folder-edge), inset 0 -3px 4px var(--color-folder-back),
+    0 16px 22px -12px color-mix(in srgb, var(--color-folder-ink) 48%, transparent);
+  --shadow-file: inset 0 2px 2px rgb(255 255 255 / 65%), inset 0 -2px 2px rgb(0 0 0 / 10%),
+    0 8px 14px -6px rgb(16 60 91 / 35%);
   --text-helix-key: 0.9rem;
   --spacing-credentials-gap: clamp(40px, 6vw, 96px);
   --spacing-education-inset: clamp(20px, 2.4vw, 28px);
