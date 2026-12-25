@@ -40,7 +40,8 @@ export function ProjectTerminal({
     switch (intent.kind) {
       case "read":
         output.push(`✓ Opening the ${active.name} case study.`);
-        router.push(intent.href);
+        const request = new CustomEvent("portfolio:navigate", { detail: intent.href, cancelable: true });
+        if (window.dispatchEvent(request)) router.push(intent.href);
         break;
       case "print":
         output.push(...intent.lines);

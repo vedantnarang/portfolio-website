@@ -42,6 +42,12 @@
   --color-key: #f6f3e4;
   --color-socket: #393931;
   --color-screen: #111812;
+  --color-crt-light: var(--color-folio-50);
+  --color-crt-label: var(--color-folio-400);
+  --background-image-crt: repeating-linear-gradient(0deg, color-mix(in srgb, var(--color-mist) 4%, transparent) 0 1px, transparent 1px 3px);
+  --shadow-crt-edge: 0 0 14px 1px color-mix(in srgb, var(--color-signal) 35%, transparent);
+  --shadow-crt-line: 0 0 18px 3px color-mix(in srgb, var(--color-mist) 70%, transparent), 0 0 64px 10px color-mix(in srgb, var(--color-signal) 24%, transparent);
+  --shadow-crt-dot: 0 0 16px 6px color-mix(in srgb, var(--color-mist) 85%, transparent), 0 0 54px 18px color-mix(in srgb, var(--color-signal) 26%, transparent);
   --color-study: #ffb787;
   --color-wallet: #93d9ff;
   --color-camera: #d7b6ff;
