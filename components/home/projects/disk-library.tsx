@@ -1,4 +1,5 @@
 import type { Project, ProjectSlug } from "@/data/projects";
+import { SectionHeading } from "@/components/home/shared/section-heading";
 import { cn } from "@/lib/utils";
 
 export const PAINT = {
@@ -20,10 +21,13 @@ export function DiskLibrary({
 }): React.JSX.Element {
   return (
     <div className="min-w-0 drive:row-start-1 drive:self-end">
-      <h2 id="drive-title" className="text-title-project">
-        What I’ve <span className="text-phosphor">built</span>
-      </h2>
-      <p className="mt-3.5 max-w-instruction leading-normal text-tone">
+      <SectionHeading
+        id="drive-title"
+        lead="What I’ve"
+        muted="built"
+        className="mb-0 text-title-small"
+      />
+      <p className="mt-3 max-w-instruction leading-normal text-tone">
         Choose a disk to try the demo on the TV.
       </p>
       <div

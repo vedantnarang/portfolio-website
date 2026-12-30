@@ -15,9 +15,12 @@ export function PageSwitch(): React.JSX.Element {
   const path = usePathname();
   const current = useRef(path);
   const committed = useRef<(() => void) | null>(null);
+  const restoreTop = useRef<number | null>(null);
 
   useLayoutEffect(() => {
     current.current = path;
+    if (restoreTop.current !== null) window.scrollTo({ top: restoreTop.current, behavior: "instant" });
+    restoreTop.current = null;
     committed.current?.();
   }, [path]);
 
@@ -26,23 +29,36 @@ export function PageSwitch(): React.JSX.Element {
     const root = overlay?.parentElement;
     if (!overlay || !root) return;
     const motion = window.matchMedia(MOTION_OK);
+    const positions = new Map<string, number>();
     let cancel: (() => void) | undefined;
+    let replayed: PopStateEvent | undefined;
 
-    function switchPage(url: URL, history: boolean) {
+    function switchPage(url: URL, history?: PopStateEvent) {
       if (url.origin !== location.origin || !isPortfolio(url.pathname)) return false;
       if (history) cancel?.();
       if (url.pathname === current.current || !motion.matches || !root || !overlay) return false;
       if (cancel) return true;
       const href = url.pathname + url.search + url.hash;
       if (!history) router.prefetch(href);
+      const top = window.scrollY;
+      positions.set(current.current, top);
+      // Next swaps pages as soon as it sees popstate, which would skip the collapse.
+      // Hold the event until the screen is dark, if we know where to scroll back to.
+      const savedTop = history && positions.get(url.pathname);
+      if (savedTop !== undefined) history?.stopImmediatePropagation();
       const crt = startCrt(root, overlay, url.pathname);
-      let pending = !history;
+      let pending = !history || savedTop !== undefined;
       let ready = false;
       // Don't strand the visitor behind the panels if navigation stalls.
       const timeout = window.setTimeout(skip, 6000);
 
+      // The browser restores history scroll right away. Keep the outgoing page still.
+      function pin() {
+        if (pending && window.scrollY !== top) window.scrollTo({ top, behavior: "instant" });
+      }
       function stop() {
         window.clearTimeout(timeout);
+        window.removeEventListener("scroll", pin);
         motion.onchange = null;
         crt.dispose();
         committed.current = null;
@@ -50,7 +66,13 @@ export function PageSwitch(): React.JSX.Element {
       }
       function navigate() {
         pending = false;
-        router.push(href);
+        if (!history) {
+          router.push(href);
+          return;
+        }
+        restoreTop.current = savedTop ?? null;
+        replayed = new PopStateEvent("popstate", { state: history.state });
+        window.dispatchEvent(replayed);
       }
       function skip() {
         if (cancel !== stop) return;
@@ -64,7 +86,7 @@ export function PageSwitch(): React.JSX.Element {
       }
       cancel = stop;
       committed.current = () => {
-        // Back/forward can commit before the power-off finishes.
+        // A history entry we didn't hold can commit before the power-off finishes.
         crt.cover();
         reveal();
       };
@@ -76,6 +98,7 @@ export function PageSwitch(): React.JSX.Element {
         else reveal();
       };
       motion.onchange = skip;
+      window.addEventListener("scroll", pin);
       return true;
     }
 
@@ -83,14 +106,14 @@ export function PageSwitch(): React.JSX.Element {
       if (event.defaultPrevented || event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       const link = event.target instanceof Element ? event.target.closest("a") : null;
       if (!(link instanceof HTMLAnchorElement) || link.target || link.hasAttribute("download")) return;
-      if (switchPage(new URL(link.href), false)) event.preventDefault();
+      if (switchPage(new URL(link.href))) event.preventDefault();
     }
     function handleRequest(event: Event) {
       if (event instanceof CustomEvent && typeof event.detail === "string" &&
-        switchPage(new URL(event.detail, location.href), false)) event.preventDefault();
+        switchPage(new URL(event.detail, location.href))) event.preventDefault();
     }
-    function handleHistory() {
-      switchPage(new URL(location.href), true);
+    function handleHistory(event: PopStateEvent) {
+      if (event !== replayed) switchPage(new URL(location.href), event);
     }
 
     root.addEventListener("click", handleClick, true);

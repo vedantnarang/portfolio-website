@@ -77,10 +77,24 @@ export function ProjectScreen({
           aria-hidden="true"
           className="relative h-3.5 max-w-slot flex-1 rounded-sm border-y-3 border-rim bg-carbon before:absolute before:inset-x-[8%] before:inset-y-0.5 before:bg-phosphor"
         />
-        <i
-          aria-hidden="true"
-          className="size-2.5 rounded-full bg-phosphor outline-2 outline-socket"
-        />
+        <button
+          type="button"
+          data-drive-sound
+          aria-label="Drive sound"
+          aria-pressed="false"
+          className="portfolio-focus group flex size-hit cursor-pointer items-center justify-center gap-2 rounded-lg hover:bg-key"
+        >
+          <svg aria-hidden="true" viewBox="0 0 20 20" className="size-4 fill-none stroke-current stroke-2">
+            <path d="M2 7h4l5-4v14l-5-4H2Z" />
+            <path className="group-aria-pressed:hidden" d="m14 8 4 4m0-4-4 4" />
+            <path className="hidden group-aria-pressed:block" d="M14 7q3 3 0 6m2-9q5 6 0 12" />
+          </svg>
+          <i
+            data-drive-led
+            aria-hidden="true"
+            className="size-2.5 rounded-full bg-signal outline-2 outline-socket"
+          />
+        </button>
       </div>
     </div>
   );
