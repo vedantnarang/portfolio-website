@@ -594,6 +594,11 @@
   --color-lang-java: #b07219;
   --color-lang-sql: #e38c00;
   --color-lang-other: #8b949e;
+  --color-lang-html: #e34c26;
+  --color-lang-css: #663399;
+  --color-lang-ejs: #a91e50;
+  /* GitHub's Python blue disappears next to TypeScript in a stacked bar. */
+  --color-lang-py-light: #8cc4ee;
 }
 
 /* ============================================================

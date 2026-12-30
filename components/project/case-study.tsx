@@ -1,9 +1,11 @@
 import Link from "next/link";
 import { PortfolioWidth } from "@/components/home/shared/portfolio-width";
 import { action } from "@/components/home/shared/action";
+import type { LanguageShare } from "@/data/languages";
 import type { ProjectStory } from "@/data/projects";
 import { ProjectCover } from "./project-cover";
 import { OtherProjects } from "./other-projects";
+import { RepoLanguages } from "./repo-languages";
 import { ToolList } from "./tool-list";
 
 function StudySection({ title, children }: { title: string; children: React.ReactNode }) {
@@ -34,7 +36,9 @@ function ProjectLink({ project, button = false }: { project: ProjectStory; butto
   );
 }
 
-export function CaseStudy({ project }: { project: ProjectStory }): React.JSX.Element {
+type CaseStudyProps = { project: ProjectStory; languages: LanguageShare[] };
+
+export function CaseStudy({ project, languages }: CaseStudyProps): React.JSX.Element {
   return (
     <main id="home" tabIndex={-1} className="portfolio-focus wrap-anywhere">
       <PortfolioWidth className="pb-[clamp(56px,8vw,96px)]">
@@ -64,6 +68,11 @@ export function CaseStudy({ project }: { project: ProjectStory }): React.JSX.Ele
           <StudySection title={project.problemTitle}>
             <p className="max-w-[62ch] text-[1.07rem] leading-[1.65]">{project.problem}</p>
           </StudySection>
+          {languages.length > 0 && (
+            <StudySection title="Languages in the repo">
+              <RepoLanguages languages={languages} />
+            </StudySection>
+          )}
           <StudySection title="Tools I used">
             <ToolList roles={project.roles} />
           </StudySection>

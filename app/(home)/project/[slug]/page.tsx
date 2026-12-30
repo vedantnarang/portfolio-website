@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { getLanguages } from "@/data/languages";
 import { PROJECT_STORIES, type ProjectStory } from "@/data/projects";
 import { CaseStudy } from "@/components/project/case-study";
 
@@ -25,5 +26,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function ProjectPage({ params }: Props): Promise<React.JSX.Element> {
-  return <CaseStudy project={await getProject(params)} />;
+  const project = await getProject(params);
+  return <CaseStudy project={project} languages={await getLanguages(project.slug)} />;
 }
