@@ -22,17 +22,15 @@ export function ProjectCopy({ project }: { project: Project }): React.JSX.Elemen
       <p className="mt-3 max-w-project-copy text-sm leading-[1.55] text-tone">
         {project.stack.join(" · ")}
       </p>
-      <div className="mt-7 flex flex-wrap gap-2 [--pf-action:var(--disk)]">
-        {project.caseStudy && (
-          <Link href={project.caseStudy} prefetch={false} className={PRIMARY}>
-            Read case study
-          </Link>
-        )}
+      <div className="mt-5 flex flex-wrap gap-2 [--pf-action:var(--disk)]">
+        <Link href={project.caseStudy} prefetch={false} className={PRIMARY}>
+          Read case study
+        </Link>
         <a
           target="_blank"
           rel="noopener"
           href={project.link.href}
-          className={project.caseStudy ? SECONDARY : PRIMARY}
+          className={action({ intent: "outline", className: "compact-tv:w-full" })}
         >
           {project.link.label}
           <svg

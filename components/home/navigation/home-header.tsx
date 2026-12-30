@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { getReleases } from "@/lib/content";
 import { PortfolioWidth } from "@/components/home/shared/portfolio-width";
 import { HomeNavigation } from "./home-navigation";
@@ -16,8 +17,8 @@ export function HomeHeader(): React.JSX.Element {
         className="pointer-events-none absolute inset-x-0 -bottom-px h-0.5 origin-left transform-[scaleX(0)] bg-action"
       />
       <PortfolioWidth className="flex h-header items-center justify-between gap-2 wide:gap-6">
-        <a
-          href="#top"
+        <Link
+          href="/#top"
           className="portfolio-focus flex min-h-hit items-center gap-2.5 text-brand font-bold tracking-tight whitespace-nowrap"
         >
           <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true">
@@ -26,7 +27,7 @@ export function HomeHeader(): React.JSX.Element {
             <path d="M16 23h9" className="stroke-signal" strokeWidth="3" />
           </svg>
           Vedant Narang
-        </a>
+        </Link>
         <HomeNavigation resume={resume} />
       </PortfolioWidth>
     </header>

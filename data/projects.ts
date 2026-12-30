@@ -4,7 +4,6 @@ import { site } from "./site";
 export const PROJECT_STORIES = [
   {
     slug: "flickstat",
-    caseStudy: "/pull/4/conversation",
     diskLabel: "Flickstat",
     shortLabel: "Stats",
     name: "Flickstat",
@@ -51,7 +50,6 @@ export const PROJECT_STORIES = [
   },
   {
     slug: "ai-study-buddy",
-    caseStudy: "/pull/3/conversation",
     diskLabel: "AI Study Buddy",
     shortLabel: "Study",
     name: "AI Study Buddy",
@@ -91,7 +89,6 @@ export const PROJECT_STORIES = [
   },
   {
     slug: "shared-wallet",
-    caseStudy: "/pull/2/conversation",
     diskLabel: "Shared Wallet",
     shortLabel: "Split",
     name: "Shared Wallet",
@@ -194,6 +191,7 @@ export const PROJECT_STORIES = [
   },
 ] as const;
 
+export type ProjectStory = (typeof PROJECT_STORIES)[number];
 export type ProjectSlug = (typeof PROJECT_STORIES)[number]["slug"];
 
 export const PROJECTS = PROJECT_STORIES.map((story) => ({
@@ -203,7 +201,7 @@ export const PROJECTS = PROJECT_STORIES.map((story) => ({
   shortLabel: story.shortLabel,
   summary: story.summary,
   stack: story.stack,
-  caseStudy: "caseStudy" in story ? story.caseStudy : null,
+  caseStudy: `/project/${story.slug}`,
   link:
     "live" in story
       ? { href: story.live, label: "Visit live site" }

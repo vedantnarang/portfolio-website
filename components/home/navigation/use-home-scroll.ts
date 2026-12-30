@@ -1,4 +1,5 @@
 import { useEffect, useState, type RefObject } from "react";
+import { usePathname } from "next/navigation";
 import { MOTION_OK } from "@/lib/gsap";
 import { observeReveals } from "@/components/home/shared/observe-reveals";
 
@@ -20,6 +21,7 @@ function blend(from: string, to: string, t: number) {
 }
 
 export function useHomeScroll(panel: RefObject<HTMLElement | null>): string {
+  const pathname = usePathname();
   const [current, setCurrent] = useState("");
 
   useEffect(() => {
@@ -91,7 +93,7 @@ export function useHomeScroll(panel: RefObject<HTMLElement | null>): string {
       spy?.disconnect();
       stopReveals();
     };
-  }, [panel]);
+  }, [panel, pathname]);
 
   return current;
 }

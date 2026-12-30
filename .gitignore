@@ -44,6 +44,7 @@ next-env.d.ts
 # planning docs & local tooling
 /PLAN.md
 /portfolio-spec.md
+/plans
 /skills
 
 # lockfile (regenerate on install)

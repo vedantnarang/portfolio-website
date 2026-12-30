@@ -19,7 +19,7 @@ export function ProjectTerminal({
   visible: boolean;
 }): React.JSX.Element {
   const [lines, setLines] = useState([
-    { id: 0, text: "Type help for commands or read for the project link." },
+    { id: 0, text: "Type help for commands or read for the case study." },
   ]);
   const router = useRouter();
   const nextId = useRef(1);
@@ -40,7 +40,8 @@ export function ProjectTerminal({
     switch (intent.kind) {
       case "read":
         output.push(`✓ Opening the ${active.name} case study.`);
-        router.push(intent.href);
+        const request = new CustomEvent("portfolio:navigate", { detail: intent.href, cancelable: true });
+        if (window.dispatchEvent(request)) router.push(intent.href);
         break;
       case "print":
         output.push(...intent.lines);
