@@ -29,7 +29,6 @@ export function PageSwitch(): React.JSX.Element {
     const root = overlay?.parentElement;
     if (!overlay || !root) return;
     const motion = window.matchMedia(MOTION_OK);
-    const positions = new Map<string, number>();
     let cancel: (() => void) | undefined;
     let replayed: PopStateEvent | undefined;
 
@@ -41,18 +40,18 @@ export function PageSwitch(): React.JSX.Element {
       const href = url.pathname + url.search + url.hash;
       if (!history) router.prefetch(href);
       const top = window.scrollY;
-      positions.set(current.current, top);
+      sessionStorage.setItem(`scroll:${current.current}`, String(top));
       // Next swaps pages as soon as it sees popstate, which would skip the collapse.
       // Hold the event until the screen is dark, if we know where to scroll back to.
-      const savedTop = history && positions.get(url.pathname);
-      if (savedTop !== undefined) history?.stopImmediatePropagation();
+      const savedTop = history ? sessionStorage.getItem(`scroll:${url.pathname}`) : null;
+      if (savedTop !== null) history?.stopImmediatePropagation();
       const crt = startCrt(root, overlay, url.pathname);
-      let pending = !history || savedTop !== undefined;
+      let pending = !history || savedTop !== null;
       let ready = false;
       // Don't strand the visitor behind the panels if navigation stalls.
       const timeout = window.setTimeout(skip, 6000);
 
-      // The browser restores history scroll right away. Keep the outgoing page still.
+      // Clip paths are measured once, so the outgoing page has to stay still.
       function pin() {
         if (pending && window.scrollY !== top) window.scrollTo({ top, behavior: "instant" });
       }
@@ -70,7 +69,7 @@ export function PageSwitch(): React.JSX.Element {
           router.push(href);
           return;
         }
-        restoreTop.current = savedTop ?? null;
+        restoreTop.current = Number(savedTop);
         replayed = new PopStateEvent("popstate", { state: history.state });
         window.dispatchEvent(replayed);
       }
@@ -99,6 +98,8 @@ export function PageSwitch(): React.JSX.Element {
       };
       motion.onchange = skip;
       window.addEventListener("scroll", pin);
+      // The browser restores history scroll after popstate. Undo that before it paints.
+      requestAnimationFrame(pin);
       return true;
     }
 
