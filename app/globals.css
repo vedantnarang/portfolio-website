@@ -110,13 +110,13 @@
   --spacing-projects: clamp(46px, 8svh, 112px);
   --spacing-drive-gap: 6%;
   --spacing-disk-gap: clamp(6px, 1vw, 14px);
-  --spacing-disk-top: clamp(24px, 4vw, 40px);
+  --spacing-disk-top: clamp(20px, 2.2vw, 28px);
   --spacing-shell: clamp(12px, 2.3vw, 32px);
   --spacing-glass: clamp(12px, 1.6vw, 24px);
   --spacing-tv: clamp(355px, 33vw, 445px);
   --spacing-compact-screen: 368px;
-  --spacing-copy-height: 305px;
-  --spacing-copy-height-wide: 336px;
+  --spacing-copy-height: 318px;
+  --spacing-copy-height-wide: 376px;
   --spacing-art-height: clamp(90px, 9vw, 128px);
   --spacing-slot: 220px;
   --radius-shell: 22px;
@@ -129,7 +129,11 @@
   --text-disk-short: .82rem;
   --text-console: clamp(.8rem, 1.14vw, .94rem);
   --text-demo: clamp(1.2rem, 2vw, 1.7rem);
-  --text-project-name: clamp(2rem, 3.1vw, 2.75rem);
+  /* Leads the section. Sized to its column so two-word names keep to two lines. */
+  --text-project-name: clamp(2.125rem, 11.5cqw, 3.5rem);
+  --text-project-name--line-height: 1.02;
+  --text-project-name--font-weight: 680;
+  --text-project-name--letter-spacing: -0.035em;
   --animate-sample: sample-in 260ms ease-out;
   --animate-pass: pass-in 520ms steps(10);
   --animate-coin: coin-in 570ms ease-out;
@@ -244,11 +248,6 @@
   --text-title-small--line-height: 1.02;
   --text-title-small--font-weight: 650;
   --text-title-small--letter-spacing: -0.03em;
-
-  --text-title-project: clamp(2.5rem, 5.1vw, 4.6rem);
-  --text-title-project--line-height: 1;
-  --text-title-project--font-weight: 660;
-  --text-title-project--letter-spacing: -0.04em;
 
   --text-title-job: clamp(1.65rem, 3.6vw, 3rem);
   --text-title-job--line-height: 1.07;

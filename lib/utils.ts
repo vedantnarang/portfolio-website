@@ -12,7 +12,6 @@ const mergeClasses = extendTailwindMerge({
         "display",
         "title-large",
         "title-small",
-        "title-project",
         "title-job",
         "role",
         "intro",
